@@ -382,6 +382,62 @@ input[type=range]:active{transform:scaleY(1.25)}
  #splash{transition:none}
  .fx-ripple,.fx-mini{display:none}
 }
+
+/* ---- 自动识别 / 随机轮换 / 爆款趋势 / 详情搭配 ---- */
+.auto-card{background:linear-gradient(135deg,#fff5f8,#fde7ef);border:1.5px solid var(--pink);border-radius:18px;padding:12px 14px;margin-top:12px;font-size:13.5px;line-height:1.75}
+.auto-card b{color:var(--deep)}
+.auto-card .why{color:var(--muted);font-size:12.5px}
+.chip.auto{border-color:var(--pink);background:#fff0f5}
+.chip.auto.on:before{content:"✓ "}
+.chip.auto:not(.on):before{content:"✨ "}
+.pool-note{background:#fff8ec;border:1.5px solid #f0dcb4;border-radius:17px;padding:11px 13px;font-size:13px;line-height:1.7;margin-top:11px}
+.pool-note b{color:var(--deep)}
+.btn.toggle-on{background:var(--pink);color:#fff;border-color:var(--pink)}
+.pair-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:8px}
+.pair-card{border:1px solid var(--line);border-radius:16px;background:#fff;padding:7px;text-align:left;min-width:0}
+.pair-card .ph{aspect-ratio:3/4;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden}
+.pair-card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pair-card .nm{font-size:12.5px;font-weight:700;line-height:1.35;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pair-card .rs{font-size:11px;color:var(--muted);line-height:1.5;margin-top:2px}
+.pair-card .bar{margin-top:7px;gap:5px}
+.pair-card .btn.small{padding:5px 9px;font-size:12px;min-height:34px}
+.trend .plat{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}
+.trend .plat span{background:#fde7ef;color:var(--deep);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800}
+.trend .formula{background:var(--soft);border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.7;margin-top:8px}
+.trend .formula b{color:var(--deep)}
+.search-links{display:grid;grid-template-columns:1fr;gap:7px;margin-top:9px}
+.search-link{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:9px 12px;text-decoration:none;color:var(--ink);font-size:13px;line-height:1.5;min-height:46px}
+.search-link b{color:var(--deep);flex:none}
+.search-link .kw-t{flex:1;min-width:0;overflow-wrap:anywhere}
+.search-link .go{flex:none;color:var(--pink);font-weight:800}
+@media (max-width:420px){.pair-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ---- 解锁码门（售卖版） ---- */
+#unlock-gate{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:22px;
+background:#f9c9da;background-image:radial-gradient(#fff 13px,transparent 14px),radial-gradient(#f6b8cd 7px,transparent 8px);
+background-size:74px 74px,74px 74px;background-position:0 0,37px 37px;transition:opacity .45s ease,visibility .45s}
+#unlock-gate.done{opacity:0;visibility:hidden;pointer-events:none}
+#unlock-gate .ug-card{width:min(400px,100%);background:rgba(255,250,252,.96);border:2px solid #fff;border-radius:30px;
+box-shadow:0 24px 54px rgba(160,50,90,.30);padding:30px 26px 24px;text-align:center}
+#unlock-gate .ug-wardrobe{width:104px;height:104px;margin:0 auto 4px;display:block;filter:drop-shadow(0 10px 18px rgba(160,50,90,.25))}
+#unlock-gate .ug-name{font-size:27px;font-weight:800;color:#b23a5e;letter-spacing:.2em;text-indent:.2em}
+#unlock-gate .ug-sub{font-size:10.5px;letter-spacing:.48em;text-indent:.48em;color:#d16a8f;font-weight:700;margin-top:3px}
+#unlock-gate .ug-tip{font-size:14px;line-height:1.65;color:var(--ink);margin:16px 2px 14px}
+#unlock-gate .ug-tip b{color:var(--deep)}
+#unlock-gate form{display:flex;flex-direction:column;gap:11px}
+#unlock-gate input{width:100%;text-align:center;font-size:18px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+padding:14px 10px;border:2px solid var(--soft2);border-radius:16px;background:#fff;color:var(--deep);outline:none}
+#unlock-gate input:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(232,106,146,.16)}
+#unlock-gate input::placeholder{color:#d8a7ba;font-weight:600}
+#unlock-gate button{border:0;border-radius:16px;padding:14px;font-size:16.5px;font-weight:800;color:#fff;
+background:linear-gradient(135deg,#f08bb0,#e86a92);box-shadow:0 8px 20px rgba(232,106,146,.42);transition:transform .12s}
+#unlock-gate button:active{transform:scale(.97)}
+#unlock-gate button:disabled{opacity:.55}
+#unlock-gate .ug-err{min-height:21px;font-size:13.5px;font-weight:700;color:var(--red)}
+#unlock-gate .ug-note{font-size:12px;line-height:1.7;color:var(--muted);margin-top:4px}
+@keyframes ugShake{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+#unlock-gate .ug-card.shake{animation:ugShake .42s ease}
+@media (prefers-reduced-motion:reduce){#unlock-gate .ug-card.shake{animation:none}}
 </style>
 </head>
 <body>
@@ -432,11 +488,121 @@ input[type=range]:active{transform:scaleY(1.25)}
 <div class="splash-sub">WARDROBE</div>
 <div class="splash-skip">轻点进入 · 有梦幻竖琴音效 🎵</div>
 </div>
+
+<div id="unlock-gate" role="dialog" aria-modal="true" aria-label="输入解锁码">
+<div class="ug-card">
+<svg class="ug-wardrobe" viewBox="0 0 200 200" aria-hidden="true">
+<rect x="52" y="30" width="96" height="138" rx="20" fill="#fff7ea" stroke="#b23a5e" stroke-width="7"/>
+<rect x="64" y="48" width="72" height="104" rx="16" fill="#fff0f5" stroke="#b23a5e" stroke-width="5"/>
+<path d="M100 54v9M83 77l17-13 17 13" fill="none" stroke="#b23a5e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M86 75q14 8 28 0l-4 17 14 36q-24 10-48 0l14-36z" fill="#f7a8c4" stroke="#b23a5e" stroke-width="5" stroke-linejoin="round"/>
+<path d="M78 118q22 9 44 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="87" cy="94" rx="11" ry="7.5" fill="#f08bb0" stroke="#b23a5e" stroke-width="4" transform="rotate(-18 87 94)"/>
+<ellipse cx="113" cy="94" rx="11" ry="7.5" fill="#f08bb0" stroke="#b23a5e" stroke-width="4" transform="rotate(18 113 94)"/>
+<circle cx="100" cy="95" r="5.5" fill="#e86a92" stroke="#b23a5e" stroke-width="4"/>
+<path d="M72 168v11M128 168v11" stroke="#b23a5e" stroke-width="7" stroke-linecap="round"/>
+</svg>
+<div class="ug-name">小衣橱</div>
+<div class="ug-sub">WARDROBE</div>
+<p class="ug-tip">输入你的<b>解锁码</b>就能打开衣橱啦 🎀<br>解锁码在购买后的自动发货消息里</p>
+<form id="ug-form">
+<input id="ug-input" type="text" placeholder="XYC-XXXX-XXXX" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="20" aria-label="解锁码">
+<div class="ug-err" id="ug-err" role="alert"></div>
+<button type="submit" id="ug-btn">解锁进入 💗</button>
+</form>
+<p class="ug-note">解锁后这台手机不用再输；换手机或清理浏览器数据后需要重新输入，请保管好你的解锁码，不要分享给别人哦。</p>
+</div>
+</div>
 <div id="modal-root"></div>
 <div id="toast"></div>
 <div id="fx-root" aria-hidden="true"></div>
 <input type="file" id="file-input" accept="image/*" multiple hidden>
 <input type="file" id="import-input" accept=".json,application/json" hidden>
+
+<script>
+/* 解锁码门：页面里只存解锁码的 SHA-256 哈希，不存明文；解锁成功后本机记住 */
+(function(){
+"use strict";
+var HASHES=["84d8d6b3f90e5ac7833292adc3acd682736a77f1806634c4c04716998bcadfc8","7ace0d70af4f0cf1a9e89f49b9ef96f061c31c3f30928eb7294dff1c5c3490ca","e984c56a146ae93611c4f6123bdaa6a8491e27889fc17e32dda36ff6d569f5e0","22926046b4eb727df687b0af3aadfc3ff0754294f64d55147e1a7652edaa9d82","1bbc11863805c5c86570171517d8a0e2b313d6ee3b996ee3a2796718b792ab4b","fbc4c36676bef759985fe0c54586d2293c2f8f4644c35013270c013cb6710834","395969f52e6ceb9b1e0640c30bae9123d407fcd88a4340047c73389a355d53e6","5f9d0e19d969f6e5622987ab37633d8f5ff50f45b50a57b8b6cd299edca81f61","746d731bf8626301fbbf60719630d768c3f341c4c327d0aca1e39696eedd335d","b96aecfe6bc75c2110ebffb37d403a8834f66c65dc7d69cf1a2b4a8ea7456edd","ddb9a71650f39fd2c1dcc5554047662c7c0643ba33e73c1c3ec70ef6f1c3b1eb","06b9455323cf1078e9b33d2d01799b9e036bbd753d7e8d4fbe85e1f228c95657","d5bdac2f82e65f2a92b5c300686ece19c7375a62a5918142967c16d0a11ec6b5","2e71c725565473e5552c98f0ddb2ca95a7546dac0f624a48494ef305fb2f3d44","9edd168711cc180d8d5d0449425d0ecb9b1a75e621c5bbc51ff0037205605e25","27687d6f688943f451978fb7cc57d3c65125d239960973bcdf7bbcf181549052","eb5b0b5a5167cc11f8beb93060390a4a8f8ca52aea700405bca49a967edc262a","d3587ea22b290ddd1037e8807dfdae5583555c307dd165e1d45a8e10e69e057a","97a42ff00ed9fab90a0edbf3d9aca969d7895d7c235eb3a746fc2d6b4db9e0b6","fd30c2dd45f9e79c8d14567e37c11d900ec1a3273a2dc00d6a3cddc4458b9909","0c6184fe114e9e409579ac890bec919315540fa1d4e17fbed07015d024bc1c7e","7c156702582cb145f02557a01c3c7457272b3b904fbe0020c6ba0697ddbcbcfe","944f571f54e5eb2084a575b85b819815f93da6a1305ea439605a3deb8a211961","d432f882808a9ae73335b6d21b65473706ef83b60e5837591436a62a63f5634e","c3ee9b3f5f386ce6dfcdd68d85e88532d5abadc573dad308bba3e4e059b7d48a","54198a2b570d198681553cfbf9cbf47b523f4be75a60a63244515d7a8eaf3ab8","10ef693e3e88f8d47b9eb95a276262d87870650ca68da51fcef6cb4caee72634","a130756a5dc65a608bfbf22a6c24a60ad1b8143d992c421b465a315cdb11348c","ad28572bb4d239574c301de853d739dddcba49c02030fe324006304f66287fdd","d032b311a3a07e29dc62e921a85358ca90a8bff46edc960d486abe95863f48ce","16b0de148363fd585d6b2ce803a848eb91e599cf516c86f21159d2d82d1cadc1","b63de90f8afc474c6bed741c29ccdb5eb44dfa09378d0c1d1c89d769a40458f9","1655f305abf451d878a7c01e54c09537f7f854ddcb1904c80dd12f18fb2f1929","3355579ac66320e9f1db5794cdcddcbf7479db3e7d49e19f3b6e0e79aaab6d11","21c8fc57968b284e322f7cc829a74b57f590174da758003bc9c6f1f9528ab6ec","4b5038c058e9e3a61f07c43c797835e1b9a92c2951f62675d289e77bd39fdd7d","9a0f10430ee2bb754bb289f4f5aa8c19802eb1fdff9262dd3ba1a3c99ac5cd83","8891dc4a24d946633825d5b6bf0584cc2fef9168bfc2fd4bca28f218b33f9065","8e8ecfc58eb033ff8f49e6c514d1b143bbdd1a5aa9b6327ae7ee5449a6374e48","2203f11735472346ad1db5d7cb51da26e16eb871993ed0094e779f11ac76e1ad","ce89a830b5e1aaf2d41209449c9233a46a68d8aabd5b3bc80169bfc28a1ba198","4f1c5cac9a5212cc3390c17f5f9a9a36603e54f7dd6fe23361868a66ce6266c5","f43b6c5b50a21188e9494dfe1cd26d9608ea7ccfbace45950b8d761876009594","45e89f9090da59f2bc0e4a309cae479001b30d20dca0e4debd9ce0bce5dd84b3","42bd19bbce4db54a1f9ec6617f34cefd14d6eb585bb19a513e81edbb8ac0d411","23ad2612d742515eb98c77df05bf040537a322d5b48311dd6f1d3b30331be19b","94ac3bbbb7b5b6d2115bf44a7845cd041449fef95823368ecc1dc545776f6d08","db1006632df6340ebf31c308842671fdbe606694b742af1dd22b137d743fe25b","4986760e9e2ab5d6c4b9e7d94b8abc6cb32a217d160bf1eeea4c8c8902c32422","5aeb9db77dac34f0cb966c2500a4a77331cd8d67c05eecf8c6f3b5d52bf4a843","dfaae585317fd2c389e145ce7d5238a99c7aac4ccae8b13c5af87519047b10c5","d7263ca8eebf1484a1165b35b06f13aa318e4766a67d9092b6936010218d2864","045eafe01ecd2d608037dcfd22d5f7c968707fc6e8f57a253b229d7fd37ba4fa","bc238f6c8d29717b3db5284e4cf06734a38c69f044771c7be8e5aebc48988c82","fbdb3e6809ce3f6c5f3e249a86b73394557e6fc712748112d9eeee8f8c93f4b3","cf443730cf8ca9ea8ae5c499242afef653567646531021e9b2a7caaab372bde7","07bab89546a98cf28664b196603466b12ccfb865bd9a20c93d0d6bceda3478b2","600aefb4dea7e1098ac66c05247c05eb2623dc7dd93b2fd295d57a8e22fb449d","350a2b4eacdf90e7b6a4804514621eb1aa8afebb6c312dcb36c0a9cca7ccc2a2","800b9cdee4828cb675783be9e38497ccfe1466ce4258fd9da3ed52c84354ec29","8647697cb761ed07d6bc4058d6bdba0be113c11e7dc0db3341be4ba0ada7dbdf","17054c404ac34437e3dc8da831b9adb9f058fe5b7202297d0bc60f396e97537d","53784f1775e93531c3b92116dc1032e5f8eec3176c86b418b1cfed650bdc429c","8fd5824025a484ac960bdeee14d809acdf11c93477dfc2d4fc0020bea5df20d9","63508b09ccfad7dc8681c941d6fe25d051965e1697ed6973112e12608e3201a6","1cfdb6ff647482ffe391116bfa86a07ede02ff64ed4fe2042788d15694c8c598","46c2486bcf80a2932842ac69cf7cad1f80d26ccb1293c17109b68c23e2427ce6","9b218fd9cc237fac1f90a5cb93fd8b0c527f22fe134161e43e2434a0364071ba","0325a4ff75e75fd6358d171535ce7ad1512b07fc854873a66156ade5211d1ae7","b0023eab4445d3c281e951eab5ba3c310d444b4a5fc99064ad0498fa90aad222","0d9daa600ec925051a095160a004d4e4d6f4380a2d817b0aa27c86bb7af0b289","98b71b8a52735511aa3adb8f79fa079ced1247b09a01fe249e1a9e1a5ba8f481","7c6b4f307d692b6635029d8a2babdfdd0bb4d571e78bd34915cb4d2933a5a9a0","d730d620c5bf2f9883342de10f9ff3487b4a80c4cbaa4bba514f3bb3cd963e9d","cd89897fa76147197f0f3696eadd57b2b63fac01baaad403de834874a85f6b87","94ecb1ddbf5c18612136172f7d6b0a406c83f3b4b89fea9b825a2f4bd730758b","a971ad442516d4c22ce0b5b693675370eeff8df853def04f94a5862a51529cbd","eaff16f064135aa27f641b72855fed60f375227b55d432ce1747ec50da13ea77","b9884bbfa571eb836af901c11c8dab2aa87376c739b04357c6c1a9760b258e40","865f28e01ee5e919ebc09d355113c268b2ef05ac76951a91ed4de25e639a3884","616718a5bce77b4a5d7701de4f66cd2c84bfeb7b0b3430642894b4b005c10047","27b0c1e8df03678d0f1ebf4a6e70433040afb30991f8af96d63d90d8b63b846f","3a5267d331c1790064c99d34b0ac71a5ca0c8b09bed991fc7c2513f6ac8dfe67","f0bcaa984bc18f786e2c0c9e8fd2b46902261a14b3edb50ea3bfefa9cc754a42","34a7e7a3e03ade392ff99937ba18cd7ffb0f60d39e5d79c401b855382fc20dc6","f654b70b69b7a49166804e1e80ef536d5c34ff2acb9148a729da2e8f5327119b","66e507666a31c597bdaa5473cc2ad4ed021084a19989ab348506cf5da33f8e80","65d948ef23a378d80b7959578c0fe46878ae65d6f90086212598255b025a6be3","052becf7bff1563f42655bcc82a40c941e163f1141fab0cd85e358498f1f6af6","2f9ca627bda91002129868b55d5964bade2453555695511218609617d06d3657","88658e44a9e01423c64d18a576043e0bbf9488d9694bbd85fa99c9bc0ae506f2","dfb45ba4214ce2c2199b82709c77ee44266eedc074b4ff074eba3cd5a9035290","65fa81974cab23567512d12c5d129d697bad96f2b47a794ac3e71cdf9baaf8fb","a8d85396a5b8de54e9b6df6d2eb56bc6e6595e36bcb89c0931025f7c7a6211f1","cc6241e6215b4b5548b4b3046478de8ca12e4e83009f3f6016fb380c19eb7393","588097836f54b00d081af47c276c8cce38bbff51767638ea2993428f6809e6af","cf3e12f2fdc355a743cf8e70d896bfe55bc5fecdf479a227b70dcfac47912480","5801f3b3c83c315e1909c73809ab3227d88a66c351e4e6b4b04ba17d0a56db67","4977cea3249a61986dff5d64ffa065714b47390a5b071c16a6d0f896ff6e531c","259fcc165c5aabea62579daa25d047b0ee3bc01036f126fd6c2cfd143a9d7fb0"];
+var KEY="xiaoyichu_unlock_v1";
+var gate=document.getElementById("unlock-gate");
+function sha256(ascii){
+ var rr=function(v,a){return (v>>>a)|(v<<(32-a))};
+ var maxWord=Math.pow(2,32),i,j,result="";
+ var words=[],bitLen=ascii.length*8;
+ var hash=sha256.h=sha256.h||[],k=sha256.k=sha256.k||[];
+ var primeCounter=k.length,isComposite={};
+ for(var candidate=2;primeCounter<64;candidate++){
+  if(!isComposite[candidate]){
+   for(i=0;i<313;i+=candidate)isComposite[i]=candidate;
+   hash[primeCounter]=(Math.pow(candidate,.5)*maxWord)|0;
+   k[primeCounter++]=(Math.pow(candidate,1/3)*maxWord)|0;
+  }
+ }
+ ascii+="\x80";
+ while(ascii.length%64-56)ascii+="\x00";
+ for(i=0;i<ascii.length;i++){
+  j=ascii.charCodeAt(i);if(j>>8)return "";
+  words[i>>2]|=j<<((3-i)%4)*8;
+ }
+ words[words.length]=(bitLen/maxWord)|0;
+ words[words.length]=bitLen;
+ for(j=0;j<words.length;){
+  var w=words.slice(j,j+=16),oldHash=hash;
+  hash=hash.slice(0,8);
+  for(i=0;i<64;i++){
+   var w15=w[i-15],w2=w[i-2];
+   var a=hash[0],e=hash[4];
+   var temp1=hash[7]
+    +(rr(e,6)^rr(e,11)^rr(e,25))
+    +((e&hash[5])^((~e)&hash[6]))
+    +k[i]
+    +(w[i]=(i<16)?w[i]:(w[i-16]
+      +(rr(w15,7)^rr(w15,18)^(w15>>>3))
+      +w[i-7]
+      +(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+   var temp2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+   hash=[(temp1+temp2)|0].concat(hash);
+   hash[4]=(hash[4]+temp1)|0;
+  }
+  for(i=0;i<8;i++)hash[i]=(hash[i]+oldHash[i])|0;
+ }
+ for(i=0;i<8;i++){
+  for(j=3;j+1;j--){
+   var b=(hash[i]>>(j*8))&255;
+   result+=((b<16)?"0":"")+b.toString(16);
+  }
+ }
+ return result;
+}
+function hashOf(code){return sha256("xiaoyichu-unlock-v1:"+code.replace(/[^A-Za-z0-9]/g,"").toUpperCase())}
+var saved="";
+try{saved=localStorage.getItem(KEY)||""}catch(e){}
+if(HASHES.indexOf(saved)>=0){gate.classList.add("done");return}
+var form=document.getElementById("ug-form"),input=document.getElementById("ug-input"),
+    err=document.getElementById("ug-err"),btn=document.getElementById("ug-btn"),
+    card=gate.querySelector(".ug-card"),wrong=0,lockUntil=0;
+form.addEventListener("submit",function(ev){
+ ev.preventDefault();
+ var now=Date.now();
+ if(now<lockUntil){err.textContent="输错太多次啦，等 "+Math.ceil((lockUntil-now)/1000)+" 秒再试 🥺";return}
+ var code=input.value.replace(/[^A-Za-z0-9]/g,"").toUpperCase();
+ if(!code){err.textContent="先输入解锁码哦 🎀";input.focus();return}
+ var h=hashOf(code);
+ if(HASHES.indexOf(h)>=0){
+  try{localStorage.setItem(KEY,h)}catch(e){}
+  err.textContent="";
+  gate.classList.add("done");
+ }else{
+  wrong++;
+  card.classList.remove("shake");void card.offsetWidth;card.classList.add("shake");
+  if(wrong>=5){lockUntil=Date.now()+30000;wrong=0;err.textContent="解锁码不对，输错太多次啦，30 秒后再试 🥺"}
+  else err.textContent="解锁码不对哦，再检查一下大小写和数字 🥺";
+  input.select();
+ }
+});
+})();
+</script>
 <script>
 "use strict";
 /* 小衣橱分享版：空衣橱起步，数据只保存在使用者自己设备的 localStorage，不联网 */
@@ -449,7 +615,7 @@ var THICKS=["薄","中","厚","加绒"];
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function seedState(){return {
  items:[],outfits:[],calendar:{},reservations:[],trip:{},packing:{},specials:[],
- tripMeta:{dest:"",start:"",days:5,temp:""},cold:0,sound:true
+ tripMeta:{dest:"",start:"",days:5,temp:""},cold:0,sound:true,rotation:{seen:{},lastKeys:[],batch:0}
 }}
 var state;
 try{
@@ -466,7 +632,7 @@ function safeStr(v,n){return typeof v==="string"?v.slice(0,n||200):""}
 function sanitizeState(s){
  if(!s||typeof s!=="object")return seedState();
  var out=seedState();
- out.items=Array.isArray(s.items)?s.items.slice(0,2000).map(function(i){i=i||{};return{id:safeId(i.id),name:safeStr(i.name,120)||"未命名衣服",cat:CATS.indexOf(i.cat)>=0?i.cat:"未分类",color:safeStr(i.color,30)||"奶油白",season:safeStr(i.season,20)||"四季",thick:THICKS.indexOf(i.thick)>=0?i.thick:"中",style:safeStr(i.style,80),img:safeImg(i.img),reserved:safeStr(i.reserved,80)}}):[];
+ out.items=Array.isArray(s.items)?s.items.slice(0,2000).map(function(i){i=i||{};return{id:safeId(i.id),name:safeStr(i.name,120)||"未命名衣服",cat:CATS.indexOf(i.cat)>=0?i.cat:"未分类",color:safeStr(i.color,30)||"奶油白",season:safeStr(i.season,20)||"四季",thick:THICKS.indexOf(i.thick)>=0?i.thick:"中",style:safeStr(i.style,160),features:(Array.isArray(i.features)?i.features.slice(0,12).map(function(f){return safeStr(f,20)}).filter(Boolean):[]),img:safeImg(i.img),reserved:safeStr(i.reserved,80),createdAt:(typeof i.createdAt==="number"&&isFinite(i.createdAt))?i.createdAt:0}}):[];
  var valid={};out.items.forEach(function(i){valid[i.id]=1});
  out.outfits=Array.isArray(s.outfits)?s.outfits.slice(0,500).map(function(o){o=o||{};var ids=(Array.isArray(o.ids)?o.ids:[]).filter(function(x){return valid[x]});
    var pieces=(Array.isArray(o.pieces)&&o.pieces.length)?o.pieces.filter(function(p){return p&&valid[p.id]}).map(function(p,i){return normPiece(p,i)})
@@ -481,6 +647,9 @@ function sanitizeState(s){
  out.packing=(s.packing&&typeof s.packing==="object"&&!Array.isArray(s.packing))?s.packing:{};
  out.specials=Array.isArray(s.specials)?s.specials.slice(0,200).map(function(x){x=x||{};return{id:safeId(x.id),name:safeStr(x.name,120),date:safeStr(x.date,20),note:safeStr(x.note,200)}}):out.specials;
  out.cold=[-2,0,2,4].indexOf(s.cold)>=0?s.cold:0;
+ var rot=(s.rotation&&typeof s.rotation==="object")?s.rotation:{};
+ out.rotation={seen:{},lastKeys:(Array.isArray(rot.lastKeys)?rot.lastKeys.slice(0,12).map(function(k){return safeStr(k,600)}):[]),batch:Math.max(0,Number(rot.batch)||0)};
+ if(rot.seen&&typeof rot.seen==="object")Object.keys(rot.seen).slice(0,2000).forEach(function(k){if(valid[k])out.rotation.seen[k]=Math.max(0,Math.min(9999,Number(rot.seen[k])||0))});
  out.sound=s.sound!==false;
  var tm=(s.tripMeta&&typeof s.tripMeta==="object")?s.tripMeta:{};
  out.tripMeta={dest:safeStr(tm.dest,60),start:safeStr(tm.start,20),days:Math.max(1,Math.min(14,Number(tm.days)||5)),temp:safeStr(tm.temp,10)};
@@ -757,12 +926,61 @@ function poseHTML(seed){
 /* ---------- 自动搭配 ---------- */
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function pickOne(list,used){var c=list.filter(function(i){return !used[i.id]});return c.length?c[Math.floor(Math.random()*c.length)]:null}
+
+var newlyAddedIds={};
+function effectiveCat(i){
+ if(i.cat&&i.cat!=="未分类")return i.cat;
+ var t=(i.name||"")+" "+(i.style||"")+" "+((i.features||[]).join(" "));
+ if(/连衣裙|吊带裙|长裙|裙装|半裙|短裙|百褶裙|裙子/.test(t))return "裙装";
+ if(/裤|阔腿|直筒/.test(t))return "下装";
+ if(/外套|大衣|斗篷|开衫|夹克|羽绒|风衣/.test(t))return "外套";
+ if(/鞋|靴|玛丽珍|乐福/.test(t))return "鞋履";
+ if(/包|手袋|腋下包/.test(t))return "包袋";
+ if(/袜|腿袜|丝袜/.test(t))return "腿袜";
+ if(/帽|发夹|耳环|项链|围巾|配饰/.test(t))return "配饰";
+ return "上衣";
+}
+function isDressItem(i){
+ if(effectiveCat(i)!=="裙装")return false;
+ var t=(i.name||"")+" "+(i.style||"")+" "+((i.features||[]).join(" "));
+ if(/半裙|短裙|百褶裙|裙裤/.test(t)&&!/连衣裙/.test(t))return false;
+ return true;
+}
+function isSkirtItem(i){
+ if(effectiveCat(i)!=="裙装")return false;
+ var t=(i.name||"")+" "+(i.style||"")+" "+((i.features||[]).join(" "));
+ return /半裙|短裙|百褶裙|裙裤/.test(t)||!/连衣裙|吊带裙|长裙/.test(t);
+}
+function tempFilterReason(i,mt){
+ if(mt==null||mt===""||!isFinite(Number(mt)))return "";
+ mt=Number(mt);
+ var cat=effectiveCat(i),core=["上衣","下装","裙装","外套"].indexOf(cat)>=0;
+ if(isHat(i)&&mt>=18)return "现在 "+mt+"℃，毛线帽太热";
+ if(cat==="腿袜"&&mt>=25&&i.thick!=="薄")return "现在 "+mt+"℃，腿袜太热";
+ if(cat==="配饰"&&mt>=24&&/毛绒|羊羔绒|围巾/.test(i.name+i.style))return "现在 "+mt+"℃，毛绒配饰太热";
+ if(!core)return "";
+ if(mt>=26&&(i.thick==="厚"||i.thick==="加绒"))return "现在 "+mt+"℃，这件"+i.thick+"款太厚";
+ if(mt>=24&&i.season==="冬")return "现在 "+mt+"℃，这是冬季款";
+ if(mt>=20&&i.thick==="加绒")return "现在 "+mt+"℃，加绒款太厚";
+ if(mt<=5&&i.season==="夏")return "现在 "+mt+"℃，这是夏季款太薄";
+ if(mt<=5&&i.thick==="薄"&&(cat==="外套"||cat==="裙装"||cat==="下装"))return "现在 "+mt+"℃，这件薄款"+cat+"扛不住";
+ if(mt<=10&&i.season==="夏"&&i.thick==="薄")return "现在 "+mt+"℃，夏季薄款太冷";
+ if(mt<=10&&cat==="外套"&&i.thick==="薄")return "现在 "+mt+"℃，薄外套不够保暖";
+ if(mt<=14&&i.season==="夏"&&(cat==="裙装"||cat==="下装"))return "现在 "+mt+"℃，夏季"+cat+"偏冷";
+ return "";
+}
+function rotationState(){
+ if(!state.rotation||typeof state.rotation!=="object")state.rotation={seen:{},lastKeys:[],batch:0};
+ if(!state.rotation.seen)state.rotation.seen={};
+ if(!Array.isArray(state.rotation.lastKeys))state.rotation.lastKeys=[];
+ return state.rotation;
+}
 function colorFamily(c){if(/奶油白|米白色|米色|白色/.test(c))return "奶油白";if(/格纹|波点|条纹/.test(c))return "花纹";return c}
 function isBright(i){return /红色|芥末黄|紫色|绿色|蓝色/.test(i.color)||/大红|亮粉|荧光/.test(i.name)}
 function isPattern(i){return /格纹|波点|条纹/.test(i.color)||/格纹|波点|条纹|碎花|印花/.test(i.name+i.style)}
-function isHat(i){return i.cat==="配饰"&&/帽/.test(i.name)}
+function isHat(i){return effectiveCat(i)==="配饰"&&/帽/.test(i.name+(i.style||""))}
 function outfitScore(set,opts){
- var score=Math.random()*4,hasTemp=opts.temp!=null&&opts.temp!=="",mt=hasTemp?Number(opts.temp):null;
+ var score=Math.random()*1.5,hasTemp=opts.temp!=null&&opts.temp!=="",mt=hasTemp?Number(opts.temp):null;
  var fams={},bright=0,pattern=0;
  set.forEach(function(i){fams[colorFamily(i.color)]=1;if(isBright(i))bright++;if(isPattern(i))pattern++});
  var famN=Object.keys(fams).length;
@@ -785,50 +1003,246 @@ function outfitScore(set,opts){
  }
  if(opts.keyword){
   var words=String(opts.keyword).split(/[\s,，、/]+/).filter(Boolean);
-  set.forEach(function(i){words.forEach(function(w){if(w.length>1&&(i.name+i.cat+i.color+i.style).indexOf(w)>=0)score+=9})});
+  set.forEach(function(i){words.forEach(function(w){if(w.length>1&&(i.name+effectiveCat(i)+i.color+i.style).indexOf(w)>=0)score+=9})});
  }
  return score;
 }
 function autoOutfits(opts){
  opts=opts||{};
- var pool=state.items.filter(function(i){return !i.reserved||opts.includeReserved});
+ var rot=rotationState();
  var hasTemp=opts.temp!=null&&opts.temp!=="",mt=hasTemp?Number(opts.temp):null;
+ var includeAll=!!opts.includeAll;
+ var seedIds=(opts.seedIds||[]).slice();
+ var seedSet={};seedIds.forEach(function(id){seedSet[id]=1});
  var month=new Date().getMonth()+1;
  var summer=hasTemp?mt>=22:(month>=6&&month<=8);
  var winter=hasTemp?mt<=12:(month===12||month<=2);
- var byCat={}; CATS.forEach(function(c){byCat[c]=pool.filter(function(i){return i.cat===c})});
- var cands=[],seen={};
- for(var n=0;n<260;n++){
-   var used={},set=[];
-   var dress=pickOne(byCat["裙装"],used),top=pickOne(byCat["上衣"],used);
-   if(dress&&(!top||Math.random()<0.5)){set.push(dress);used[dress.id]=1} /* 连衣裙一整件，下面不再加下装/短裙 */
-   else{
-     if(top){set.push(top);used[top.id]=1}
-     var bottom=pickOne(byCat["下装"].concat(byCat["裙装"]),used); /* 一套只留一个下装，裙子不叠裙子 */
-     if(bottom&&top){set.push(bottom);used[bottom.id]=1}
-     else if(bottom&&!top){set.push(bottom);used[bottom.id]=1}
+ var allItems=state.items.slice();
+ var filtered=[],pool=[];
+ allItems.forEach(function(i){
+   if(seedSet[i.id]){pool.push(i);return}
+   if(i.reserved&&!opts.includeReserved){filtered.push({item:i,reason:"已预留给「"+i.reserved+"」，其他搭配自动避开"});return}
+   if(hasTemp&&!includeAll){
+     var r=tempFilterReason(i,mt);
+     if(r){filtered.push({item:i,reason:r});return}
    }
-   var outer=pickOne(byCat["外套"],used);
-   var outerP=hasTemp?(mt<14?0.96:mt<19?0.72:mt<24?0.35:0.08):(winter?0.9:summer?0.15:0.55);
-   if(outer&&Math.random()<outerP&&!(hasTemp&&mt>=27&&outer.thick!=="薄")){set.push(outer);used[outer.id]=1}
-   ["鞋履","包袋"].forEach(function(c){if(Math.random()<0.88){var x=pickOne(byCat[c],used);if(x){set.push(x);used[x.id]=1}}});
-   var accPool=byCat["配饰"].filter(function(i){return !isHat(i)});
-   if(Math.random()<0.72){var a=pickOne(accPool,used);if(a){set.push(a);used[a.id]=1}}
-   if(winter&&!summer&&Math.random()<0.35){var hat=pickOne(byCat["配饰"].filter(isHat),used);if(hat){set.push(hat);used[hat.id]=1}} /* 毛线帽冬季可选，夏天绝不配 */
-   if(!summer&&Math.random()<0.55){var leg=pickOne(byCat["腿袜"],used);if(leg){set.push(leg);used[leg.id]=1}}
+   pool.push(i);
+ });
+ var byCat={};CATS.forEach(function(c){byCat[c]=[]});
+ pool.forEach(function(i){var c=effectiveCat(i);if(!byCat[c])byCat[c]=[];byCat[c].push(i)});
+ var seeds=seedIds.map(itemById).filter(Boolean);
+ var seedDress=seeds.some(isDressItem);
+ var newBoost={};
+ Object.keys(newlyAddedIds).forEach(function(id){if(pool.some(function(i){return i.id===id}))newBoost[id]=1});
+ var latest=pool.slice().filter(function(i){return i.createdAt}).sort(function(a,b){return b.createdAt-a.createdAt})[0];
+ if(latest&&!rot.seen[latest.id]&&!seedSet[latest.id]&&Date.now()-latest.createdAt<3*24*3600*1000)newBoost[latest.id]=1;
+ var lastItemSet={};
+ rot.lastKeys.forEach(function(k){k.split(",").forEach(function(id){lastItemSet[id]=1})});
+ var kwWords=String(opts.keyword||"").split(/[\s,，、/]+/).filter(function(w){return w.length>1});
+ function kwHit(i){return kwWords.some(function(w){return (i.name+effectiveCat(i)+i.color+i.style+((i.features||[]).join(""))).indexOf(w)>=0})}
+ function weightOf(i){
+   var seen=rot.seen[i.id]||0;
+   var w=1+16/(1+seen);
+   if(newBoost[i.id])w+=90;
+   if(kwHit(i))w+=22;
+   if(lastItemSet[i.id])w*=0.22;
+   return w;
+ }
+ function weightedPick(list,used){
+   var c=list.filter(function(i){return !used[i.id]});
+   if(!c.length)return null;
+   var total=0,ws=c.map(function(i){var w=weightOf(i);total+=w;return w});
+   var r=Math.random()*total;
+   for(var k=0;k<c.length;k++){r-=ws[k];if(r<=0)return c[k]}
+   return c[c.length-1];
+ }
+ function seedOf(pred){for(var k=0;k<seeds.length;k++)if(pred(seeds[k]))return seeds[k];return null}
+ var dresses=byCat["裙装"].filter(isDressItem),skirts=byCat["裙装"].filter(isSkirtItem);
+ var cands=[],seenKey={};
+ for(var n=0;n<420;n++){
+   var used={},set=[];
+   function add(i){if(i&&!used[i.id]){set.push(i);used[i.id]=1;return true}return false}
+   var sDress=seedOf(isDressItem),sTop=seedOf(function(i){return effectiveCat(i)==="上衣"}),
+       sBottom=seedOf(function(i){return effectiveCat(i)==="下装"||isSkirtItem(i)});
+   var dressMode=false;
+   if(sDress)dressMode=true;
+   else if(sTop||sBottom)dressMode=false;
+   else if(dresses.length&&!byCat["上衣"].length)dressMode=true;
+   else if(dresses.length&&byCat["上衣"].length){
+     var dw=dresses.reduce(function(a,i){return a+weightOf(i)},0),
+         tw=byCat["上衣"].reduce(function(a,i){return a+weightOf(i)},0);
+     dressMode=Math.random()<Math.max(.22,Math.min(.78,dw/(dw+tw)));
+   }
+   if(dressMode){
+     add(sDress||weightedPick(dresses,used));
+   }else{
+     var top=sTop||weightedPick(byCat["上衣"],used);
+     add(top);
+     var bottom=sBottom||weightedPick(byCat["下装"].concat(skirts),used);
+     add(bottom);
+     if(!top&&!bottom)add(weightedPick(dresses,used));
+   }
+   var sOuter=seedOf(function(i){return effectiveCat(i)==="外套"});
+   var outerP=hasTemp&&!includeAll?(mt<14?0.96:mt<19?0.72:mt<24?0.38:0.1):(winter?0.88:summer?0.18:0.55);
+   if(sOuter)add(sOuter);
+   else if(Math.random()<outerP)add(weightedPick(byCat["外套"],used));
+   ["鞋履","包袋"].forEach(function(c){
+     var sd=seedOf(function(i){return effectiveCat(i)===c});
+     if(sd)add(sd);else if(Math.random()<0.9)add(weightedPick(byCat[c],used));
+   });
+   var sAcc=seedOf(function(i){return effectiveCat(i)==="配饰"&&!isHat(i)});
+   if(sAcc)add(sAcc);
+   else if(Math.random()<0.75)add(weightedPick(byCat["配饰"].filter(function(i){return !isHat(i)}),used));
+   var sHat=seedOf(isHat);
+   if(sHat)add(sHat);
+   else if(winter&&!summer&&Math.random()<0.35)add(weightedPick(byCat["配饰"].filter(isHat),used));
+   var sLeg=seedOf(function(i){return effectiveCat(i)==="腿袜"});
+   if(sLeg)add(sLeg);
+   else if(!summer&&Math.random()<0.55)add(weightedPick(byCat["腿袜"],used));
+   seeds.forEach(function(sd){
+     if(used[sd.id])return;
+     if(seedDress&&(effectiveCat(sd)==="下装"||isSkirtItem(sd)||effectiveCat(sd)==="上衣"))return;
+     add(sd);
+   });
    if(set.length<2)continue;
    var key=set.map(function(i){return i.id}).sort().join(",");
-   if(seen[key])continue;seen[key]=1;
-   cands.push({set:set,score:outfitScore(set,opts)});
+   if(seenKey[key])continue;seenKey[key]=1;
+   var novelty=set.reduce(function(a,i){return a+18/(1+(rot.seen[i.id]||0))+(newBoost[i.id]?70:0)+(kwHit(i)?10:0)},0);
+   var lastOverlap=set.filter(function(i){return lastItemSet[i.id]}).length;
+   cands.push({set:set,key:key,score:outfitScore(set,opts),novelty:novelty,
+     exactLast:rot.lastKeys.indexOf(key)>=0,lastOverlap:lastOverlap,
+     hasNew:set.some(function(i){return newBoost[i.id]})});
  }
- cands.sort(function(a,b){return b.score-a.score});
- var out=[];
- for(var k=0;k<cands.length&&out.length<(opts.count||3);k++){
-   var s2=cands[k].set;
-   var overlap=out.some(function(o){return o.filter(function(i){return s2.indexOf(i)>=0}).length>=Math.max(2,s2.length-1)});
-   if(!overlap||k>40)out.push(s2);
+ var count=opts.count||3;
+ var usable=cands.filter(function(c){return c.score>-20});
+ if(usable.length<count)usable=cands;
+ var out=[],outKeys=[];
+ while(out.length<count&&usable.length){
+   var best=null,bestVal=-Infinity;
+   usable.forEach(function(c){
+     if(outKeys.indexOf(c.key)>=0)return;
+     var overlap=0;
+     out.forEach(function(o){overlap+=o.filter(function(i){return c.set.indexOf(i)>=0}).length});
+     var newAlready=out.some(function(o){return o.some(function(i){return newBoost[i.id]})});
+     var val=c.score*0.55+c.novelty*0.72+Math.random()*52-overlap*38-c.lastOverlap*7-(c.exactLast?500:0)-(newAlready&&c.hasNew?55:0);
+     if(val>bestVal){bestVal=val;best=c}
+   });
+   if(!best)break;
+   out.push(best.set);outKeys.push(best.key);
+ }
+ var newIds=Object.keys(newBoost);
+ if(newIds.length&&out.length&&!out.some(function(o){return o.some(function(i){return newBoost[i.id]})})){
+   var withNew=usable.filter(function(c){return c.hasNew&&outKeys.indexOf(c.key)<0})
+     .sort(function(a,b){return (b.novelty+Math.random()*30)-(a.novelty+Math.random()*30)})[0];
+   if(withNew){out[out.length-1]=withNew.set;outKeys[outKeys.length-1]=withNew.key}
+ }
+ out.meta={total:allItems.length,pool:pool.length,filtered:filtered,includeAll:includeAll,
+   temp:hasTemp?mt:null,batch:(rot.batch||0)+1,newInBatch:out.some(function(o){return o.some(function(i){return newBoost[i.id]})})};
+ if(opts.commit!==false&&out.length){
+   out.forEach(function(o){o.forEach(function(i){rot.seen[i.id]=(rot.seen[i.id]||0)+1;delete newlyAddedIds[i.id]})});
+   rot.lastKeys=outKeys.slice();rot.batch=(rot.batch||0)+1;
+   save();
  }
  return out;
+}
+function poolNoteHTML(results,actToggle,includeAll){
+ if(!results||!results.meta)return "";
+ var m=results.meta;
+ var h='<div class="pool-note">🔀 本批从当前衣柜 <b>'+m.pool+' 件</b>里随机轮换（衣柜共 '+m.total+' 件，新加的优先、上一批出现过的先让一让，换一批不会和上一批一模一样）';
+ if(m.filtered.length){
+   h+='<br>没进这批的 '+m.filtered.length+' 件：'+m.filtered.slice(0,6).map(function(f){
+     return esc(f.item.name)+'（'+esc(f.reason)+'）'}).join('；')+(m.filtered.length>6?' 等':'');
+ }
+ h+='<div class="bar"><button class="btn small'+(includeAll?' toggle-on':'')+'" data-act="'+actToggle+'" aria-pressed="'+(includeAll?'true':'false')+'">包含全部衣服随机（不按温度过滤）：'+(includeAll?'开':'关')+'</button></div></div>';
+ return h;
+}
+function pairScore(base,cand){
+ var score=0,reasons=[];
+ var bf=colorFamily(base.color),cf=colorFamily(cand.color);
+ var neutral=function(f){return ["奶油白","黑色","灰色","米色"].indexOf(f)>=0};
+ if(bf===cf){score+=7;reasons.push("同色系呼应")}
+ else if(neutral(bf)||neutral(cf)){score+=11;reasons.push("基础色好搭")}
+ else{score+=2;reasons.push("颜色有层次")}
+ var cols=base.color+" "+cand.color;
+ if(/红色/.test(cols)&&/绿色/.test(cols))score-=34;
+ if(/芥末黄/.test(cols)&&/紫色/.test(cols))score-=28;
+ if(isBright(base)&&isBright(cand)){score-=17;reasons.push("两个亮色，选一即可")}
+ if(isPattern(base)&&isPattern(cand)){score-=17;reasons.push("两个花纹有点抢")}
+ if(isPattern(base)!==isPattern(cand)){score+=6;reasons.push("花纹+纯色不打架")}
+ if(base.season===cand.season||base.season==="四季"||cand.season==="四季"){score+=8;reasons.push("季节一致")}
+ else score-=5;
+ var td=Math.abs((THICK_PT[base.thick]||2)-(THICK_PT[cand.thick]||2));
+ if(td<=1){score+=6;reasons.push("厚薄接近")}else score-=td*3;
+ var bw=(base.style||"").split(/[\s,，、]+/).filter(Boolean);
+ bw.forEach(function(w){if(w.length>1&&(cand.style||"").indexOf(w)>=0){score+=4;reasons.push("风格同为"+w)}});
+ if(typeof todayTemp!=="undefined"&&todayTemp!==""){
+   var r=tempFilterReason(cand,Number(todayTemp));
+   if(r){score-=22;reasons.push(r)}else{score+=5;reasons.push("符合现在温度")}
+ }
+ var rot=rotationState();
+ score+=8/(1+(rot.seen[cand.id]||0));
+ if(newlyAddedIds[cand.id]){score+=16;reasons.push("新加的，优先试搭")}
+ return {score:score,reasons:reasons.slice(0,3)};
+}
+function pairRecommendations(it){
+ var cat=effectiveCat(it),dress=isDressItem(it);
+ var slots;
+ if(dress)slots=[["外套"],["鞋履"],["包袋"],["配饰"],["腿袜"]];
+ else if(cat==="上衣")slots=[["下装/裙装"],["外套"],["鞋履"],["包袋"],["配饰"]];
+ else if(cat==="下装"||cat==="裙装")slots=[["上衣"],["外套"],["鞋履"],["包袋"],["配饰"]];
+ else if(cat==="外套")slots=[["上衣"],["裙装"],["下装"],["鞋履"],["包袋"],["配饰"]];
+ else slots=[["上衣"],["裙装"],["下装"],["外套"],["鞋履"],["包袋"],["配饰"]];
+ var others=state.items.filter(function(i){return i.id!==it.id&&!i.reserved});
+ function inSlot(i,label){
+   var c=effectiveCat(i);
+   if(label==="下装/裙装")return c==="下装"||isSkirtItem(i);
+   if(label==="裙装")return isDressItem(i);
+   return c===label;
+ }
+ var groups=slots.map(function(sl){
+   var label=sl[0];
+   var items=others.filter(function(i){return inSlot(i,label)})
+     .map(function(i){var ps=pairScore(it,i);return {item:i,score:ps.score,reasons:ps.reasons}})
+     .sort(function(a,b){return b.score-a.score}).slice(0,3);
+   return {label:label,items:items};
+ }).filter(function(g){return g.items.length});
+ var essential=dress?["鞋履"]:cat==="上衣"?["下装/裙装"]:(cat==="下装"||cat==="裙装")?["上衣"]:["上衣","裙装"];
+ var missing=essential.filter(function(label){
+   return !others.some(function(i){return inSlot(i,label)});
+ });
+ if((cat==="外套"||(cat!=="上衣"&&cat!=="下装"&&cat!=="裙装"&&!dress))&&
+    others.some(function(i){return inSlot(i,"上衣")||inSlot(i,"裙装")}))missing=[];
+ var bestIds=[it.id];
+ groups.forEach(function(g){
+   if(bestIds.length>=6)return;
+   if(g.label==="裙装"&&groups.some(function(x){return x.label==="上衣"&&x.items.length}))return;
+   if(g.items[0]&&bestIds.indexOf(g.items[0].item.id)<0)bestIds.push(g.items[0].item.id);
+ });
+ return {groups:groups,missing:missing,bestIds:bestIds,dress:dress};
+}
+function pairHTML(it){
+ var rec=pairRecommendations(it);
+ var h='<h3 style="margin:16px 0 2px;color:var(--deep)">💗 适合和这些搭配</h3>'
+  +'<div class="sub">从全部衣柜按类别、配色、季节厚薄'+(typeof todayTemp!=="undefined"&&todayTemp!==""?'和现在温度':'')+'挑的'+(rec.dress?'（连衣裙一整件，不推下装）':'')+'。</div>';
+ if(!rec.groups.length){
+   h+='<div class="empty">衣柜里还没有能和它搭的衣服 🧸<br>先加几件'+(rec.missing.length?esc(rec.missing.join("、")):"基础款")+'再回来看看。</div>';
+ }else{
+   rec.groups.forEach(function(g){
+     h+='<label class="f">'+esc(g.label)+'</label><div class="pair-grid">'
+      +g.items.map(function(r){
+        var i=r.item;
+        return '<div class="pair-card"><div class="ph">'+(i.img?'<img src="'+esc(i.img)+'" alt="'+esc(i.name)+'">':CAT_ICON[effectiveCat(i)])+'</div>'
+         +'<div class="nm">'+esc(i.name)+'</div><div class="rs">'+esc(effectiveCat(i))+' · '+esc(i.color)+'<br>'+esc(r.reasons.join(" · "))+'</div>'
+         +'<div class="bar"><button class="btn small primary" data-act="pair-gen" data-ids="'+esc(it.id+","+i.id)+'">和它搭一套</button>'
+         +'<button class="btn small" data-act="pair-canvas" data-ids="'+esc(it.id+","+i.id)+'">加入画布</button></div></div>';
+      }).join("")+'</div>';
+   });
+ }
+ if(rec.missing.length)
+   h+='<div class="note">还缺：<b>'+esc(rec.missing.join("、"))+'</b>，衣柜里没有合适的'+esc(rec.missing.join("/"))+'，补一件平价基础款就能成套。搜「'+esc(it.color+rec.missing[0]+' 平价 韩系')+'」看看。</div>';
+ h+='<div class="bar"><button class="btn primary" data-act="pair-gen" data-ids="'+esc(it.id)+'">✨ 以这件生成整套</button>'
+  +'<button class="btn" data-act="pair-canvas" data-ids="'+esc(rec.bestIds.join(","))+'">👗 推荐组合加入画布</button></div>';
+ return h;
 }
 function accessoryHTML(items,manualTemp){
  var m=makeupFor(items),hasTemp=manualTemp!=null&&manualTemp!=="",mt=hasTemp?Number(manualTemp):null;
@@ -860,6 +1274,8 @@ var view="home",sub="",canvasSeg="main",inspoSeg="search";
 var filterCat="全部",searchQ="",selectMode=false,picked={};
 var draft={id:"",name:"我的搭配",bg:"pink",pieces:[],sel:""};
 var searchResults=null,searchKw="",todayResults=null,todayTemp="",searchTemp="";
+var todayIncludeAll=false,searchIncludeAll=false;
+function clearOutfitResults(){todayResults=null;searchResults=null}
 var todayCity="",todayOcc="",todayStyle="",searchCity="",searchStyle="",searchOcc="";
 var calCursor=new Date(); calCursor.setDate(1);
 var ICONS={
@@ -933,7 +1349,7 @@ function viewHome(){
   +'<button data-act="sub" data-v="trip"><span class="qi" style="background:#e2f0fb">✈️</span>旅行穿搭</button>'
   +'<button data-act="sub" data-v="calendar"><span class="qi" style="background:#e6f4e4">📅</span>穿搭日历</button>'
   +'</div>';
- if(!state.items.length)out+='<div class="card"><h2>🧸 欢迎来到你的小衣橱</h2><div class="sub">衣橱还是空的，这是专门为你准备的干净版。点上面「粘贴加衣」或「上传照片」，把你的第一件衣服加进来，再点选分类、颜色、季节、厚薄就好——之后今日穿什么、自由画布、旅行不重复穿搭都能帮你搭。</div></div>';
+ if(!state.items.length)out+='<div class="card"><h2>🧸 欢迎来到你的小衣橱</h2><div class="sub">衣橱还是空的，这是专门为你准备的干净版。点上面「粘贴加衣」或「上传照片」，把你的第一件衣服加进来，我会先自动识别颜色、分类、季节、厚薄和特点，你确认一下就好——之后今日穿什么、自由画布、旅行不重复穿搭都能帮你搭。</div></div>';
  out+=viewToday();
  if(state.items.length){
    out+='<div class="sec-head"><h2>我的衣服</h2><button data-act="tab" data-v="wardrobe">全部 '+state.items.length+' 件 ›</button></div>'
@@ -990,7 +1406,7 @@ function viewMine(){
 function pasteZoneHTML(){
  return '<div class="pastezone" id="pastezone" tabindex="0" contenteditable="true" aria-label="粘贴图片区">'
  +'<div class="big">📋 点这里，再按 Ctrl+V 粘贴衣服图片</div>'
- +'<div class="sub">电脑：复制图片后在任意页面按 Ctrl+V（不用剪贴板权限）<br>手机：长按这里选「粘贴」，或点下面上传/拖拽图片进来<br>分享版没有联网识别，粘贴后会让你点选分类颜色季节厚薄，快速归纳不用打字；颜色我会先本地帮你猜一个。</div>'
+ +'<div class="sub">电脑：复制图片后在任意页面按 Ctrl+V（不用剪贴板权限）<br>手机：长按这里选「粘贴」，或点下面上传/拖拽图片进来<br>粘贴/上传后会先在本机自动分析图片，预填分类、颜色、季节、厚薄和特点标签（本地图像分析，不是联网 AI），你只需确认或改错，不用自己从头选。</div>'
  +'<div class="row" style="justify-content:center;margin-top:10px"><button class="btn small" data-act="upload">上传选图</button><button class="btn small" data-act="add-manual">没图先记名字</button></div></div>';
 }
 function itemCardHTML(it,noDel){
@@ -1172,7 +1588,8 @@ function viewSearch(){
  +'<datalist id="style-list"><option value="粉色 miu系"><option value="韩系软糯"><option value="复古"><option value="清冷简约"><option value="学院风"><option value="甜酷"></datalist>'
  +'<datalist id="occ-list"><option value="日常出门"><option value="上班"><option value="约会"><option value="拍照出片"><option value="演唱会"><option value="旅行出游"><option value="见朋友"></datalist>';
  if(searchResults){
-   h+='<h3>① 自动帮我搭好（用你的衣柜）</h3>';
+   h+='<h3>① 自动帮我搭好（用你的衣柜，随机轮换）</h3>'+poolNoteHTML(searchResults,"search-include-all",searchIncludeAll)
+     +'<div class="bar"><button class="btn" data-act="do-search">🔀 换一批</button></div>';
    h+=searchResults.length?searchResults.map(function(s,i){return outfitCardHTML(s,i,searchTemp)}).join("")
      :'<div class="empty">衣柜衣服还不够搭成套，先多加几件（上衣+下装/裙装）再来 🧸</div>';
    var kw=searchKw||"韩系穿搭";
@@ -1195,8 +1612,10 @@ function viewToday(){
  +'<datalist id="occ-list"><option value="日常出门"><option value="上班"><option value="约会"><option value="拍照出片"><option value="演唱会"><option value="旅行出游"><option value="见朋友"></datalist>'
  +'<div class="note">城市、风格、场合都能自己搜自己填，不用只选固定的。填好当地温度，我只用你衣橱里的衣服，按温度搭今天能直接穿出门的（太冷会告诉你叠穿加几度）。</div>'
  +'<div class="bar"><button class="btn primary" data-act="gen-today">✨ 帮我搭 3 套</button>'
- +'<button class="btn" data-act="gen-today">🔀 换一批</button></div>';
+ +'<button class="btn" data-act="gen-today">🔀 换一批</button>'
+ +'<button class="btn'+(todayIncludeAll?' toggle-on':'')+'" data-act="today-include-all" aria-pressed="'+(todayIncludeAll?'true':'false')+'">包含全部衣服随机：'+(todayIncludeAll?'开':'关')+'</button></div>';
  if(todayResults){
+   h+=poolNoteHTML(todayResults,"today-include-all",todayIncludeAll);
    h+=todayResults.length?todayResults.map(function(s,i){return outfitCardHTML(s,i,todayTemp)}).join("")
      :'<div class="empty">衣服还不够搭成套，先加几件上衣和下装/裙装 🧸</div>';
  }
@@ -1222,7 +1641,7 @@ function genTrip(){
  var days=tripDaysList(),used={},plan={},shortage=[];
  var prominent=state.items.filter(function(i){return ["外套","上衣","裙装","下装"].indexOf(i.cat)>=0&&!i.reserved});
  days.forEach(function(d){
-   var sets=autoOutfits({count:6,temp:(state.tripMeta&&state.tripMeta.temp)||""});
+   var sets=autoOutfits({count:6,temp:(state.tripMeta&&state.tripMeta.temp)||"",commit:false});
    var chosen=null;
    for(var k=0;k<sets.length;k++){
      var fresh=sets[k].filter(function(i){return ["外套","上衣","裙装","下装"].indexOf(i.cat)>=0&&!used[i.id]});
@@ -1295,31 +1714,81 @@ function reserveHTML(){
 
 /* ---------- 更多：流行 / 体检 / 日历 / 备份 ---------- */
 var TRENDS=[
- ["粉色波点+蝴蝶结","miu系","粉色波点裙/上衣配大蝴蝶结发饰，奶油白针织外搭","粉色"],
- ["复古针织叠穿","复古","短款针织外搭叠穿条纹内搭，配灰色短裙或牛仔","条纹"],
- ["奶油白短外套","韩系软糯","奶油白短外套+格纹裙+腿袜，冬日拍照神器","奶油白"],
- ["格纹裙+腿袜","学院韩系","格纹百褶裙配白色腿袜和乐福鞋，显腿细","格纹"],
- ["针织帽+围巾套装","冬日保暖","同色系针织帽围巾，素颜也能出门拍照","黑色"],
- ["珍珠+丝绒","节日感","丝绒裙配珍珠项链，圣诞跨年氛围拉满","红色"],
- ["条纹针织叠穿","层次感","条纹内搭露领口下摆，外搭短款针织/斗篷","条纹"],
- ["基础内搭打底","百搭基础","白色长袖内搭打底，外面随便叠都好看","白色"]
+ {title:"粉色波点+大蝴蝶结",style:"miu系爆款",platforms:["小红书博主穿搭","Instagram韩系账号","淘宝同款搜款"],
+  elements:"粉色波点、奶油白针织、大蝴蝶结发饰、珍珠耳钉",
+  formula:"粉色波点连衣裙/半裙 + 奶油白短针织外搭 + 玛丽珍鞋 + 蝴蝶结发夹（全身只留波点一个花纹）",
+  why:"粉白配色拍照显气色，波点和蝴蝶结都是镜头里一眼能认出的元素，博主出片和日常都能穿。",
+  scene:"约会、拍照、生日 · 15–26℃（冷了加奶油白外套和腿袜）",
+  xhs:"粉色波点裙 miu系穿搭 博主",taobao:"粉色波点连衣裙 蝴蝶结 韩系 平价",ig:"miustyle pinkpolkadot koreangirlfashion",replicate:"粉色"},
+ {title:"复古针织斗篷叠穿",style:"复古爆款",platforms:["小红书叠穿教程","淘宝针织斗篷搜款","Instagram复古穿搭"],
+  elements:"短款针织斗篷/开衫、条纹内搭、灰色短裙、乐福鞋",
+  formula:"条纹修身内搭露领口和下摆 + 短款针织斗篷 + 灰色短裙/直筒裤 + 腿袜乐福鞋",
+  why:"层次感强又遮手臂，内搭换颜色就能换一套，博主秋冬反复用这个公式。",
+  scene:"上班、逛街、旅行拍照 · 5–16℃",
+  xhs:"针织斗篷 叠穿 条纹内搭 穿搭",taobao:"短款针织斗篷 双排扣 复古 平价",ig:"knitcape layeringoutfit vintagekoreanstyle",replicate:"条纹"},
+ {title:"奶油白短外套+格纹裙",style:"韩系软糯爆款",platforms:["小红书韩系穿搭","Instagram首尔街拍方向","淘宝格纹裙搜款"],
+  elements:"奶油白短外套、格纹百褶裙、白色腿袜、黑色乐福鞋",
+  formula:"奶油白短外套 + 纯色内搭 + 格纹裙 + 白腿袜 + 乐福鞋（格纹做唯一主角）",
+  why:"奶油白提亮肤色，格纹裙自带学院感，冬天拍照不臃肿。",
+  scene:"旅行、校园感拍照、见朋友 · 0–14℃（加保暖打底）",
+  xhs:"奶油白外套 格纹裙 韩系穿搭",taobao:"奶油白短外套 格纹百褶裙 韩系 平价",ig:"creamjacket plaidskirt seoulfashion",replicate:"奶油白"},
+ {title:"羊羔绒外套+直筒裤",style:"冬日保暖爆款",platforms:["淘宝羊羔绒搜款","小红书保暖穿搭","抖音博主同款方向"],
+  elements:"羊羔绒/毛绒外套、直筒牛仔裤、针织帽、厚底鞋",
+  formula:"羊羔绒短外套 + 修身内搭 + 直筒裤 + 针织帽（帽子只在冬天加）+ 厚底乐福鞋",
+  why:"保暖和显瘦同时做到，毛绒质感在照片里很软糯，素颜也能出门。",
+  scene:"日常出门、冬日旅行 · -5–8℃",
+  xhs:"羊羔绒外套 直筒裤 冬日穿搭",taobao:"羊羔绒外套女 短款 韩系 平价",ig:"sherpajacket winteroutfit koreanwinterstyle",replicate:"黑色"},
+ {title:"珍珠+丝绒节日裙",style:"节日爆款",platforms:["小红书节日穿搭","Instagram派对穿搭","淘宝丝绒裙搜款"],
+  elements:"丝绒连衣裙、珍珠项链、蝴蝶结发饰、小包",
+  formula:"丝绒连衣裙一整件 + 珍珠项链耳钉 + 黑色/奶油白小包 + 尖头鞋（下面不再叠裙子）",
+  why:"丝绒和珍珠自带节日氛围，圣诞跨年生日拍照都出片，不用复杂搭配。",
+  scene:"圣诞、跨年、生日、演唱会 · 室内或10℃以上（外搭大衣）",
+  xhs:"丝绒连衣裙 珍珠 圣诞跨年穿搭",taobao:"丝绒连衣裙 珍珠领 节日 平价",ig:"velvetdress pearljewelry holidayoutfit",replicate:"红色"},
+ {title:"条纹针织+纯色下装",style:"百搭爆款",platforms:["小红书基础款穿搭","淘宝条纹针织搜款","Instagram日常穿搭"],
+  elements:"条纹针织上衣、纯色短裙/直筒裤、奶油白包",
+  formula:"条纹针织上衣 + 纯色下装 + 奶油白包鞋呼应（条纹是唯一花纹）",
+  why:"条纹显瘦又不挑人，换下装就能从上班穿到约会，博主衣柜常驻公式。",
+  scene:"上班、日常、约会 · 12–24℃",
+  xhs:"条纹针织上衣 穿搭 韩系",taobao:"条纹针织上衣女 修身 韩系 平价",ig:"stripedknit dailyoutfit koreandailystyle",replicate:"条纹"},
+ {title:"针织帽围巾同色套装",style:"冬日氛围爆款",platforms:["小红书冬日氛围感","淘宝针织帽围巾搜款","Instagram冬日街拍方向"],
+  elements:"同色针织帽+围巾、长外套、腿袜、厚底鞋",
+  formula:"纯色长外套 + 同色系针织帽围巾套装 + 短裙/直筒裤 + 腿袜（只留一个亮色）",
+  why:"帽子围巾同色立刻有氛围感，还能遮没洗的头，冬日博主出片标配。",
+  scene:"冬日拍照、旅行、日常保暖 · -5–10℃（夏天不要配毛线帽）",
+  xhs:"针织帽围巾套装 冬日氛围感穿搭",taobao:"针织帽围巾两件套 同色 平价",ig:"knithat scarfset winterstreetstyle",replicate:"黑色"},
+ {title:"基础内搭打底叠穿",style:"平价百搭爆款",platforms:["淘宝基础内搭搜款","小红书叠穿公式","Instagram简约穿搭"],
+  elements:"白色/奶油白长袖内搭、短外套、格纹或纯色下装",
+  formula:"奶油白内搭打底 + 任意短外套/针织 + 纯色或格纹下装（内搭露一点领口下摆）",
+  why:"一件基础内搭盘活整个衣柜，平价好买，博主靠它做一周不重样叠穿。",
+  scene:"日常、上班、旅行多天不重复 · 8–22℃",
+  xhs:"白色内搭打底 叠穿公式 穿搭",taobao:"奶油白长袖内搭打底 修身 平价",ig:"baselayer layeringstyle minimalkorean",replicate:"白色"}
 ];
-function statsHTML(title,key,options){
- var counts={};options.forEach(function(o){counts[o]=0});
- state.items.forEach(function(i){if(counts[i[key]]!=null)counts[i[key]]++});
- var max=Math.max(1,Math.max.apply(null,Object.values(counts)));
- return '<h3>'+title+'</h3>'+options.map(function(o){
-   return '<div class="statbar"><span class="lb">'+esc(o)+'</span><span class="tr"><span class="fl" style="display:block;width:'+Math.round(counts[o]/max*100)+'%"></span></span><b>'+counts[o]+'</b></div>';
- }).join("");
+function trendSearchLinks(t){
+ var rows=[
+  ["小红书",t.xhs,"https://www.xiaohongshu.com/search_result?keyword="+encodeURIComponent(t.xhs)],
+  ["淘宝",t.taobao,"https://s.taobao.com/search?q="+encodeURIComponent(t.taobao)],
+  ["Instagram","#"+t.ig.split(" ").join(" #"),"https://www.instagram.com/explore/tags/"+encodeURIComponent(t.ig.split(" ")[0])+"/"]
+ ];
+ return '<div class="search-links">'+rows.map(function(r){
+   return '<a class="search-link" href="'+esc(r[2])+'" target="_blank" rel="noopener noreferrer"><b>'+r[0]+'</b><span class="kw-t">'+esc(r[1])+'</span><span class="go">去搜 ›</span></a>';
+ }).join("")+'</div>'
+ +'<div class="bar"><button class="btn small" data-act="copy-kw" data-k="'+esc(t.xhs)+'">复制小红书搜索词</button>'
+ +'<button class="btn small" data-act="copy-kw" data-k="'+esc(t.taobao)+'">复制淘宝搜索词</button></div>';
 }
 function trendsHTML(){
- var h='<div class="card"><h2>🌸 最近流行 · 2026冬季</h2><div class="sub">静态内容（分享版不联网更新）。每个流行都能用你的衣柜复刻，缺的给平价搜索关键词。</div>'
+ var h='<div class="card"><h2>🔥 最近流行 · 博主爆款趋势</h2>'
+ +'<div class="sub">这是按淘宝 / 小红书 / Instagram 等平台博主爆款方向整理的趋势卡（静态整理，不编博主链接和销量）。点平台入口就能看实时博主帖和同款商品；用衣柜复刻只是每张卡下面的附带小节。</div>'
  +TRENDS.map(function(t,i){
-   return '<div class="trend"><h3>'+t[0]+' <span class="badge">'+t[1]+'</span></h3><div class="sub">'+t[2]+'</div>'
-   +'<div class="bar"><button class="btn small primary" data-act="trend-replicate" data-k="'+t[3]+'">用我的衣柜复刻</button>'
-   +'<button class="btn small" data-act="copy-kw" data-k="'+t[0]+' 平价 韩系">复制平价搜索词</button></div><div id="trend-'+i+'"></div></div>';
+   return '<div class="trend"><h3>'+esc(t.title)+' <span class="badge">'+esc(t.style)+'</span></h3>'
+   +'<div class="plat">'+t.platforms.map(function(p){return '<span>'+esc(p)+'</span>'}).join("")+'</div>'
+   +'<div class="sub"><b>爆款元素：</b>'+esc(t.elements)+'</div>'
+   +'<div class="formula"><b>博主穿法公式：</b>'+esc(t.formula)+'</div>'
+   +'<div class="sub" style="margin-top:7px"><b>为什么火：</b>'+esc(t.why)+'<br><b>适合场合温度：</b>'+esc(t.scene)+'</div>'
+   +'<label class="f">精准搜索词和入口（点开看博主帖 / 同款）</label>'+trendSearchLinks(t)
+   +'<div class="bar"><span class="sub">附带：</span><button class="btn small" data-act="trend-replicate" data-k="'+esc(t.replicate)+'">用我的衣柜复刻这套感觉</button></div>'
+   +'<div id="trend-'+i+'"></div></div>';
  }).join("")
- +'<h3>🖼️ 灵感图一键复刻</h3><div class="sub">把喜欢的穿搭图粘贴/上传进来对照着看，再点选你衣柜里最像的单品去自由画布复刻同款感觉。</div>'
+ +'<h3>🖼️ 灵感图一键复刻</h3><div class="sub">把喜欢的博主穿搭图粘贴/上传进来对照着看，再点选你衣柜里最像的单品去自由画布复刻同款感觉。</div>'
  +'<div class="pastezone" id="inspo-zone" tabindex="0" contenteditable="true"><div class="big">粘贴灵感图到这里（Ctrl+V / 长按粘贴）</div><div class="sub">或点上传选图</div></div>'
  +'<div id="inspo-preview"></div><div class="bar"><button class="btn" data-act="inspo-upload">上传灵感图</button><button class="btn primary" data-act="go-canvas">去画布复刻</button></div>'
  +'<h3>👭 闺蜜姐妹装+拍照避撞色</h3><div class="sub">和闺蜜同色系不同款最出片：一人粉色一人奶油白，或一人格纹一人纯色。背景选干净浅色墙，衣服别和背景同色，不然人会融进背景里。</div>'
@@ -1367,7 +1836,7 @@ function backupHTML(){
  +'<div class="bar"><button class="btn" data-act="export-backup">导出备份 JSON</button>'
  +'<button class="btn" data-act="import-backup">导入备份</button>'
  +'<button class="btn danger" data-act="reset-all">清空重来</button></div>'
- +'<div class="note">小说明：分享版不联网，所以没有一键联网识别、实时天气、真实商品自动刷新。粘贴图片后用点选快速归类，温度手动填，买新衣给搜索关键词——其他功能都在本机完成。</div></div>';
+ +'<div class="note">小说明：分享版不联网，所以没有联网 AI 识别、实时天气、真实商品自动刷新。粘贴/上传图片后会在本机自动分析主体色、形状和纹理，预填分类与特点，你确认或改错即可；温度手动填，买新衣给搜索关键词——其他功能都在本机完成。</div></div>';
  return h;
 }
 function render(anim){
@@ -1433,42 +1902,319 @@ function confirmModal(title,body,act,data){
 }
 
 /* ---------- 加衣服：图片处理 + 快速归类 ---------- */
-var pending=[]; /* {img,guessColor} */
-var inspoMode=false;
-function guessColorName(r,g,b){
- if(r>240&&g>240&&b>238&&Math.abs(r-b)<10)return "白色";
- if(r<55&&g<55&&b<55)return "黑色";
- if(r>205&&g>185&&b>155&&r>=g&&g>=b-8)return "米白色"; /* 米白奶油别认成灰色 */
- if(r>225&&g>205&&b>185)return "奶油白";
- if(Math.abs(r-g)<16&&Math.abs(g-b)<16)return "灰色";
- if(r>200&&g>150&&b<90)return "芥末黄";
- if(r>220&&g>180&&b>150)return "米色";
- if(r>200&&g>120&&b>150)return "粉色";
- if(r>170&&g<90&&b<90)return "红色";
- if(b>r+30&&b>g+20)return "蓝色";
- if(r>120&&b>150&&g<130)return "紫色";
- if(g>r+25&&g>b+15)return "绿色";
- if(r>120&&g>80&&b<70)return "棕色";
+/* ---------- 本地图像分析：主体色 / 形状 / 纹理 / 图案（不是联网 AI） ---------- */
+var FEATURES_BY_CAT={
+ "上衣":["针织","荷叶边","蝴蝶结","蕾丝","网纱","条纹","拼色","碎花","波点","格纹","修身","宽松","短款","长款","泡泡袖","光滑面料","基础款"],
+ "外套":["针织","羊羔绒","毛绒","双排扣","拼色","条纹","格纹","荷叶边","蝴蝶结","修身","宽松","短款","长款","光滑面料","基础款"],
+ "下装":["高腰","直筒","阔腿","修身","宽松","短款","长款","褶皱","拼色","条纹","格纹","牛仔","光滑面料","基础款"],
+ "裙装":["荷叶边","蓬蓬","A字","修身","宽松","短款","长款","蕾丝","网纱","蝴蝶结","碎花","波点","格纹","条纹","拼色","针织","光滑面料"],
+ "鞋履":["平底","厚底","尖头","圆头","蝴蝶结","珍珠","拼色","条纹","毛绒","光滑面料","基础款"],
+ "包袋":["链条","蝴蝶结","珍珠","拼色","格纹","波点","条纹","毛绒","针织","光滑面料","小包","大包","基础款"],
+ "配饰":["蝴蝶结","珍珠","毛绒","针织","拼色","波点","格纹","条纹","蕾丝","基础款"],
+ "腿袜":["条纹","波点","蕾丝","针织","拼色","短款","长款","光滑面料","基础款"],
+ "未分类":["针织","荷叶边","蝴蝶结","蕾丝","拼色","条纹","修身","宽松","短款","长款","基础款"]
+};
+function featuresForCat(cat){return FEATURES_BY_CAT[cat]||FEATURES_BY_CAT["未分类"]}
+function rgbHsv(r,g,b){
+ r/=255;g/=255;b/=255;
+ var mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn,h=0;
+ if(d>0){
+   if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;
+   h*=60;if(h<0)h+=360;
+ }
+ return {h:h,s:mx?d/mx:0,v:mx};
+}
+function nameColor(r,g,b){
+ var hsv=rgbHsv(r,g,b),h=hsv.h,s=hsv.s,v=hsv.v;
+ if(v>0.94&&s<0.07)return "白色";
+ if(v<0.20)return "黑色";
+ /* 米白奶油：明亮、低饱和、偏暖，绝不判灰色 */
+ if(v>0.80&&s<0.22&&r>=g-6&&g>=b-14)return (r-b>26)?"米白色":"奶油白";
+ if(v>0.72&&s<0.16&&r>b+8)return "米白色";
+ if(s<0.11)return "灰色";
+ if(h>=330||h<12)return (s<0.45&&v>0.62)?"粉色":"红色";
+ if(h<38)return (v<0.62)?"棕色":(s<0.42?"米色":"芥末黄");
+ if(h<72)return (v>0.62&&s<0.40)?"米色":"芥末黄";
+ if(h<165)return "绿色";
+ if(h<255)return "蓝色";
+ if(h<330)return (s<0.38&&v>0.66)?"粉色":"紫色";
  return "奶油白";
 }
+function guessColorName(r,g,b){return nameColor(r,g,b)}
+function analyzeImagePixels(data,w,h){
+ function px(x,y){var i=(y*w+x)*4;return [data[i],data[i+1],data[i+2],data[i+3]]}
+ /* 背景色：四边像素中位数 */
+ var br=[],bg=[],bb=[];
+ for(var x=0;x<w;x+=2){var a=px(x,0),c=px(x,h-1);br.push(a[0],c[0]);bg.push(a[1],c[1]);bb.push(a[2],c[2])}
+ for(var y=0;y<h;y+=2){var d=px(0,y),e=px(w-1,y);br.push(d[0],e[0]);bg.push(d[1],e[1]);bb.push(d[2],e[2])}
+ function median(arr){arr=arr.slice().sort(function(p,q){return p-q});return arr[Math.floor(arr.length/2)]||255}
+ var bgc=[median(br),median(bg),median(bb)];
+ var mask=new Uint8Array(w*h),maskCount=0;
+ var minX=w,minY=h,maxX=0,maxY=0;
+ for(var yy=0;yy<h;yy++)for(var xx=0;xx<w;xx++){
+   var p=px(xx,yy);
+   var dist=Math.sqrt(Math.pow(p[0]-bgc[0],2)+Math.pow(p[1]-bgc[1],2)+Math.pow(p[2]-bgc[2],2));
+   var on=(p[3]>24&&dist>27)?1:0;
+   mask[yy*w+xx]=on;
+   if(on){maskCount++;if(xx<minX)minX=xx;if(xx>maxX)maxX=xx;if(yy<minY)minY=yy;if(yy>maxY)maxY=yy}
+ }
+ if(maskCount<w*h*0.03){ /* 整图都是衣服/背景太像：全图当主体 */
+   for(var i0=0;i0<mask.length;i0++)mask[i0]=1;
+   maskCount=w*h;minX=0;minY=0;maxX=w-1;maxY=h-1;
+ }
+ /* 阴影排除：主体不是灰色时，低饱和中灰多半是地面/墙面阴影，不算衣服 */
+ var shadowLike=0,nonShadow=0;
+ for(var sy=0;sy<h;sy++)for(var sx=0;sx<w;sx++){
+   if(!mask[sy*w+sx])continue;
+   var sp=px(sx,sy),shsv=rgbHsv(sp[0],sp[1],sp[2]);
+   if(shsv.s<0.08&&shsv.v>0.42&&shsv.v<0.90)shadowLike++;else nonShadow++;
+ }
+ if(nonShadow>maskCount*0.35&&shadowLike>maskCount*0.04){
+   for(var sy2=0;sy2<h;sy2++)for(var sx2=0;sx2<w;sx2++){
+     if(!mask[sy2*w+sx2])continue;
+     var sp2=px(sx2,sy2),sh2=rgbHsv(sp2[0],sp2[1],sp2[2]);
+     if(sh2.s<0.08&&sh2.v>0.42&&sh2.v<0.90)mask[sy2*w+sx2]=0;
+   }
+ }
+ /* 填洞：衣服上的白色条纹/波点和背景同色时，内部空洞仍算主体 */
+ var bgReach=new Uint8Array(w*h),stack=[];
+ for(var bx=0;bx<w;bx++){stack.push(bx);stack.push((h-1)*w+bx)}
+ for(var by=0;by<h;by++){stack.push(by*w);stack.push(by*w+w-1)}
+ while(stack.length){
+   var cur=stack.pop();
+   if(bgReach[cur]||mask[cur])continue;
+   bgReach[cur]=1;
+   var cx0=cur%w,cy0=(cur/w)|0;
+   if(cx0>0)stack.push(cur-1);
+   if(cx0<w-1)stack.push(cur+1);
+   if(cy0>0)stack.push(cur-w);
+   if(cy0<h-1)stack.push(cur+w);
+ }
+ maskCount=0;minX=w;minY=h;maxX=0;maxY=0;
+ for(var fy=0;fy<h;fy++)for(var fx=0;fx<w;fx++){
+   if(!bgReach[fy*w+fx])mask[fy*w+fx]=1;
+   if(mask[fy*w+fx]){maskCount++;if(fx<minX)minX=fx;if(fx>maxX)maxX=fx;if(fy<minY)minY=fy;if(fy>maxY)maxY=fy}
+ }
+ var bw=Math.max(1,maxX-minX+1),bh=Math.max(1,maxY-minY+1);
+ var aspect=bw/bh,fill=maskCount/(bw*bh),areaRatio=maskCount/(w*h);
+ /* 先测裤腿间隙，再把轮廓内部的白色条纹/波点填回主体（裤子不填，保留双腿） */
+ var legRows0=0,legTotal0=0;
+ for(var ly0=Math.floor(minY+bh*0.62);ly0<maxY;ly0++){
+   var runs0=0,inRun0=false;
+   for(var lx0=minX;lx0<=maxX;lx0++){if(mask[ly0*w+lx0]){if(!inRun0){runs0++;inRun0=true}}else inRun0=false}
+   legTotal0++;if(runs0>=2)legRows0++;
+ }
+ var legGap=legTotal0?legRows0/legTotal0:0;
+ if(legGap<=0.30){
+   for(var fy3=minY;fy3<=maxY;fy3++){
+     var first3=-1,last3=-1;
+     for(var fx3=minX;fx3<=maxX;fx3++)if(mask[fy3*w+fx3]){if(first3<0)first3=fx3;last3=fx3}
+     if(first3>=0)for(var fx4=first3;fx4<=last3;fx4++)mask[fy3*w+fx4]=1;
+   }
+   for(var fx5=minX;fx5<=maxX;fx5++){
+     var first5=-1,last5=-1;
+     for(var fy5=minY;fy5<=maxY;fy5++)if(mask[fy5*w+fx5]){if(first5<0)first5=fy5;last5=fy5}
+     if(first5>=0)for(var fy6=first5;fy6<=last5;fy6++)mask[fy6*w+fx5]=1;
+   }
+   maskCount=0;for(var mi=0;mi<mask.length;mi++)if(mask[mi])maskCount++;
+ }
+ /* 行宽 / 列高轮廓 */
+ var rowW=[],colH=[];
+ for(var ry=0;ry<h;ry++){var cnt=0,first=-1,last=-1,runs=0,inRun=false;
+   for(var rx=0;rx<w;rx++){if(mask[ry*w+rx]){cnt++;if(first<0)first=rx;last=rx;if(!inRun){runs++;inRun=true}}else inRun=false}
+   rowW.push({cnt:cnt,span:first<0?0:last-first+1,runs:runs});}
+ for(var cx=0;cx<w;cx++){var cc=0;for(var cy=0;cy<h;cy++)if(mask[cy*w+cx])cc++;colH.push(cc)}
+ function bandWidth(a,b){
+   var y0=Math.floor(minY+bh*a),y1=Math.max(y0+1,Math.floor(minY+bh*b)),sum=0,n=0;
+   for(var k=y0;k<y1&&k<h;k++){sum+=rowW[k].span;n++}
+   return n?(sum/n)/bw:0;
+ }
+ var topW=bandWidth(0.03,0.20),midW=bandWidth(0.42,0.60),botW=bandWidth(0.80,0.98);
+ /* legGap 已在填洞前测好 */
+ /* 颜色聚类（排除背景；阴影灰不抢主体色） */
+ var clusters={};
+ for(var py=minY;py<=maxY;py++)for(var pxx=minX;pxx<=maxX;pxx++){
+   if(!mask[py*w+pxx])continue;
+   var q=px(pxx,py);
+   var key=(q[0]>>5)+","+(q[1]>>5)+","+(q[2]>>5);
+   if(!clusters[key])clusters[key]={n:0,r:0,g:0,b:0};
+   var cl=clusters[key];cl.n++;cl.r+=q[0];cl.g+=q[1];cl.b+=q[2];
+ }
+ var clist=Object.keys(clusters).map(function(k){var c=clusters[k];
+   return {n:c.n,share:c.n/maskCount,r:c.r/c.n,g:c.g/c.n,b:c.b/c.n}}).sort(function(a,b){return b.n-a.n});
+ var dom=clist[0]||{r:245,g:232,b:210,share:1};
+ /* 若第一名是阴影灰、第二名是暖奶油且占比接近，选奶油 */
+ if(clist[1]){
+   var dName=nameColor(dom.r,dom.g,dom.b),sName=nameColor(clist[1].r,clist[1].g,clist[1].b);
+   if(dName==="灰色"&&(sName==="米白色"||sName==="奶油白")&&clist[1].share>dom.share*0.55)dom=clist[1];
+ }
+ var domColor=nameColor(dom.r,dom.g,dom.b);
+ var secondary=null;
+ for(var si=0;si<clist.length;si++){
+   var cand=clist[si];
+   var cd=Math.sqrt(Math.pow(cand.r-dom.r,2)+Math.pow(cand.g-dom.g,2)+Math.pow(cand.b-dom.b,2));
+   if(cd>72&&cand.share>0.11){
+     if(nameColor(cand.r,cand.g,cand.b)==="灰色"&&/米白色|奶油白|白色|粉色/.test(domColor)&&cand.share<0.34)continue;
+     secondary=cand;break;
+   }
+ }
+ var secColor=secondary?nameColor(secondary.r,secondary.g,secondary.b):"";
+ /* 纹理：梯度 + 局部变化 + 高光 */
+ var gradSum=0,gradN=0,hiCount=0,brightSum=0,satSum=0;
+ for(var ty=minY+1;ty<maxY;ty++)for(var tx=minX+1;tx<maxX;tx++){
+   if(!mask[ty*w+tx])continue;
+   var p0=px(tx,ty),p1=px(tx+1,ty),p2=px(tx,ty+1);
+   var lum=0.299*p0[0]+0.587*p0[1]+0.114*p0[2];
+   var lum1=0.299*p1[0]+0.587*p1[1]+0.114*p1[2];
+   var lum2=0.299*p2[0]+0.587*p2[1]+0.114*p2[2];
+   gradSum+=Math.abs(lum-lum1)+Math.abs(lum-lum2);gradN++;
+   brightSum+=lum;satSum+=rgbHsv(p0[0],p0[1],p0[2]).s;
+   if(lum>232)hiCount++;
+ }
+ var grad=gradN?gradSum/gradN:0,bright=gradN?brightSum/gradN:200,sat=gradN?satSum/gradN:0.2;
+ var hiRatio=gradN?hiCount/gradN:0;
+ /* 图案：行/列均值周期性（条纹/格纹） */
+ function bandMeans(horizontal){
+   var out=[],len=horizontal?bh:bw;
+   for(var k=0;k<len;k++){
+     var sum=0,n=0;
+     if(horizontal){var yy2=minY+k;for(var xx2=minX;xx2<=maxX;xx2+=2)if(mask[yy2*w+xx2]){var pp=px(xx2,yy2);sum+=0.299*pp[0]+0.587*pp[1]+0.114*pp[2];n++}}
+     else{var xx3=minX+k;for(var yy3=minY;yy3<=maxY;yy3+=2)if(mask[yy3*w+xx3]){var pp2=px(xx3,yy3);sum+=0.299*pp2[0]+0.587*pp2[1]+0.114*pp2[2];n++}}
+     out.push(n?sum/n:null);
+   }
+   return out;
+ }
+ function stripeScore(means){
+   var vals=means.filter(function(v){return v!=null});
+   if(vals.length<12)return 0;
+   var mean=vals.reduce(function(a,b){return a+b},0)/vals.length;
+   var sd=Math.sqrt(vals.reduce(function(a,b){return a+(b-mean)*(b-mean)},0)/vals.length);
+   var crossings=0;
+   for(var k=1;k<vals.length;k++)if((vals[k-1]-mean)*(vals[k]-mean)<0)crossings++;
+   return sd*Math.min(1.4,crossings/7);
+ }
+ var rowStripe=stripeScore(bandMeans(true)),colStripe=stripeScore(bandMeans(false));
+ var pattern="";
+ if(rowStripe>26&&colStripe>26)pattern="格纹";
+ else if(rowStripe>24||colStripe>24)pattern="条纹";
+ else if(secondary&&secondary.share>0.08&&secondary.share<0.34&&grad>16&&rowStripe>13&&colStripe>13)pattern="波点";
+ var speckle=clist.length>26&&dom.share<0.42&&sat>0.24;
+ if(!pattern&&speckle)pattern="碎花";
+ /* 边缘复杂度：轮廓起伏 */
+ var transitions=0;
+ for(var ey=minY;ey<=maxY;ey++)for(var ex=minX;ex<maxX;ex++)
+   if(mask[ey*w+ex]!==mask[ey*w+ex+1])transitions++;
+ var edgeScore=transitions/Math.max(1,(bw+bh)*2);
+ var widthVar=0,wMean=0,wN=0;
+ for(var wy=minY;wy<=maxY;wy+=3){wMean+=rowW[wy].span/bw;wN++}
+ wMean=wN?wMean/wN:0;
+ for(var wy2=minY;wy2<=maxY;wy2+=3)widthVar+=Math.abs(rowW[wy2].span/bw-wMean);
+ widthVar=wN?widthVar/wN:0;
+ /* 类别推断：形状打分 */
+ var scores={"上衣":0,"下装":0,"裙装":0,"外套":0,"鞋履":0,"包袋":0,"配饰":0,"腿袜":0};
+ if(aspect<0.88&&botW>topW*1.14&&midW<botW)scores["裙装"]+=4;
+ if(aspect<0.78&&bh>h*0.55)scores["裙装"]+=2;
+ if(botW>0.82&&topW<0.68&&aspect>0.72&&aspect<1.7)scores["裙装"]+=3;
+ if(legGap>0.34&&aspect<1.05)scores["下装"]+=5;
+ if(aspect<0.72&&legGap>0.18)scores["下装"]+=2;
+ if(topW>0.78&&botW<topW*0.92&&aspect>0.72&&aspect<1.45)scores["上衣"]+=4;
+ if(aspect>0.85&&aspect<1.35&&fill>0.42)scores["上衣"]+=2;
+ if(topW>0.86&&aspect>0.78&&aspect<1.25&&(grad>13||bright<150))scores["外套"]+=3;
+ if(aspect<0.85&&topW>0.75&&botW>0.72&&grad>12)scores["外套"]+=2;
+ if(aspect>1.28&&bh<h*0.52&&botW>0.8)scores["鞋履"]+=4;
+ if(aspect>0.72&&aspect<1.55&&fill>0.55&&topW<0.72&&midW>0.85)scores["包袋"]+=4;
+ if(areaRatio<0.16&&fill>0.35)scores["配饰"]+=3;
+ if(aspect<0.42&&bh>h*0.45)scores["腿袜"]+=3;
+ if(domColor==="蓝色"&&legGap>0.2)scores["下装"]+=2;
+ var cat="上衣",bestScore=-1;
+ Object.keys(scores).forEach(function(k){if(scores[k]>bestScore){bestScore=scores[k];cat=k}});
+ if(bestScore<=0)cat=aspect<0.8?"裙装":"上衣";
+ /* 特点信号 */
+ var signals=[];
+ if(pattern)signals.push(pattern);
+ if(secondary&&!pattern)signals.push("拼色");
+ if(grad>19&&bright>115)signals.push(cat==="外套"?"羊羔绒":(cat==="配饰"||cat==="鞋履"||cat==="包袋")?"毛绒":"针织");
+ else if(grad>10.5)signals.push("针织");
+ else if(grad>6.5&&bright>185&&sat<0.28)signals.push("蕾丝");
+ else if(grad<4.5&&(hiRatio>0.04||sat>0.16))signals.push("光滑面料");
+ if(edgeScore>1.15||widthVar>0.20)signals.push(cat==="下装"?"褶皱":"荷叶边");
+ if(cat==="裙装"&&botW>0.88&&fill<0.62)signals.push("蓬蓬");
+ if(cat==="裙装"&&botW>topW*1.2)signals.push("A字");
+ if(cat==="下装"&&botW>0.78&&legGap>0.3)signals.push("阔腿");
+ if(cat==="下装"&&botW<0.62)signals.push("直筒");
+ if(cat==="下装"&&domColor==="蓝色")signals.push("牛仔");
+ if(aspect<0.68&&(cat==="裙装"||cat==="外套"||cat==="下装"))signals.push("长款");
+ if(aspect>1.08&&(cat==="上衣"||cat==="外套"||cat==="裙装"))signals.push("短款");
+ if(fill>0.72&&midW>0.9)signals.push("宽松");
+ else if(midW<0.72&&topW>0.6)signals.push("修身");
+ if(cat==="包袋")signals.push(areaRatio<0.22?"小包":"大包");
+ if(cat==="鞋履")signals.push(botW>0.92?"厚底":"平底");
+ var allowed=featuresForCat(cat);
+ var features=[];
+ signals.forEach(function(f){if(allowed.indexOf(f)>=0&&features.indexOf(f)<0)features.push(f)});
+ /* 羊羔绒只给外套/配饰；上衣的粗纹理归针织/毛绒类 */
+ if(cat==="上衣"&&features.indexOf("羊羔绒")>=0)features[features.indexOf("羊羔绒")]="针织";
+ if(features.length<2){
+   var fallback=aspect<0.75?"长款":aspect>1.05?"短款":fill>0.65?"宽松":"基础款";
+   if(allowed.indexOf(fallback)>=0&&features.indexOf(fallback)<0)features.push(fallback);
+ }
+ if(features.length<2&&allowed.indexOf("基础款")>=0)features.push("基础款");
+ features=features.slice(0,5);
+ /* 季节 / 厚薄 */
+ var thick="中",season="春秋";
+ var fuzzy=features.indexOf("羊羔绒")>=0||features.indexOf("毛绒")>=0;
+ var knit=features.indexOf("针织")>=0;
+ var sheer=features.indexOf("网纱")>=0||features.indexOf("蕾丝")>=0;
+ if(fuzzy){thick=cat==="外套"?"加绒":"厚";season="冬"}
+ else if(knit&&grad>13){thick="厚";season=cat==="外套"?"冬":"秋"}
+ else if(knit){thick="中";season="秋"}
+ else if(sheer||(bright>205&&grad<9)){thick="薄";season="夏"}
+ else if(cat==="外套"){thick=grad>11?"厚":"中";season=grad>11?"冬":"秋"}
+ else if(cat==="裙装"&&features.indexOf("短款")>=0){thick="薄";season="夏"}
+ else if(bright<95){thick="中";season="秋"}
+ if(cat==="鞋履"||cat==="包袋"||cat==="配饰"){season=fuzzy?"冬":"四季";thick=fuzzy?"厚":"中"}
+ var color=(pattern==="条纹"||pattern==="格纹"||pattern==="波点")?pattern:domColor;
+ var catName={"裙装":(features.indexOf("短款")>=0?"短裙":"连衣裙"),"上衣":"上衣","下装":(legGap>0.3?"裤子":"下装"),
+   "外套":"外套","鞋履":"鞋子","包袋":"包包","配饰":"配饰","腿袜":"腿袜"}[cat]||cat;
+ var nameFeats=features.filter(function(f){return f!=="基础款"&&f!==pattern}).slice(0,3);
+ var colorName=/色$|黄$|白$/.test(color)?color:color+"色";
+ var name=colorName+nameFeats.join("")+catName;
+ var reasons=[
+   "主体色 "+domColor+(secondary?"，还有"+secColor+"拼色":"")+"（已排除背景和阴影）",
+   "形状宽高比 "+aspect.toFixed(2)+"，上/中/下宽度 "+topW.toFixed(2)+"/"+midW.toFixed(2)+"/"+botW.toFixed(2)+"，像"+cat,
+   "纹理粗糙度 "+grad.toFixed(1)+(fuzzy?"，偏羊羔绒/毛绒":knit?"，偏针织":sheer?"，偏蕾丝网纱":"，偏光滑面料"),
+   pattern?("图案周期明显，像"+pattern):(secondary?"双色区域明显，像拼色":"纯色为主"),
+   (edgeScore>1.15||widthVar>0.20)?"边缘起伏大，像荷叶边/褶皱":"边缘比较利落"
+ ];
+ return {cat:cat,color:color,season:season,thick:thick,features:features,
+   style:features.join(" ")+(domColor==="粉色"||domColor==="奶油白"?" 粉色 miu系 韩系":" 韩系"),
+   name:name,reasons:reasons,
+   signals:{aspect:aspect,grad:grad,pattern:pattern,domColor:domColor,secColor:secColor,legGap:legGap,edgeScore:edgeScore}};
+}
+var pending=[]; /* {img,guessColor,analysis} */
+var inspoMode=false;
 function processImageFile(file,cb){
  var url=URL.createObjectURL(file),img=new Image();
  img.onload=function(){
+   var analysis=null;
+   try{
+     var amax=180,ascale=Math.min(1,amax/Math.max(img.width,img.height));
+     var ac=document.createElement("canvas");
+     ac.width=Math.max(8,Math.round(img.width*ascale));ac.height=Math.max(8,Math.round(img.height*ascale));
+     var actx=ac.getContext("2d");
+     actx.drawImage(img,0,0,ac.width,ac.height);
+     var idata=actx.getImageData(0,0,ac.width,ac.height);
+     analysis=analyzeImagePixels(idata.data,ac.width,ac.height);
+   }catch(e){analysis=null}
+   if(!analysis)analysis={cat:"上衣",color:"奶油白",season:"春秋",thick:"中",features:["基础款"],style:"韩系",name:"奶油白上衣",reasons:["这张图分析不出来，先按基础款预填，你改一下就好"]};
    var max=860,scale=Math.min(1,max/Math.max(img.width,img.height));
    var c=document.createElement("canvas");
    c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
    var ctx=c.getContext("2d");
    try{ctx.filter="saturate(1.12) contrast(1.05) brightness(1.03)"}catch(e){}
    ctx.drawImage(img,0,0,c.width,c.height);
-   var guess="奶油白";
-   try{
-     var d=ctx.getImageData(Math.floor(c.width*0.3),Math.floor(c.height*0.3),Math.floor(c.width*0.4),Math.floor(c.height*0.4)).data;
-     var r=0,g=0,b=0,n=0;
-     for(var i=0;i<d.length;i+=40){r+=d[i];g+=d[i+1];b+=d[i+2];n++}
-     guess=guessColorName(r/n,g/n,b/n);
-   }catch(e){}
    URL.revokeObjectURL(url);
-   cb(c.toDataURL("image/jpeg",0.84),guess);
+   cb(c.toDataURL("image/jpeg",0.84),analysis.color,analysis);
  };
  img.onerror=function(){toast("这张图读不出来，换一张试试 🧸")};
  img.src=url;
@@ -1485,12 +2231,12 @@ function handleFiles(files){
    });
    return;
  }
- var done=0;
- imgs.forEach(function(f){
-   processImageFile(f,function(data,guess){
-     pending.push({img:data,guessColor:guess});
+ var done=0,results=[];
+ imgs.forEach(function(f,idx){
+   processImageFile(f,function(data,guess,analysis){
+     results[idx]={img:data,guessColor:guess,analysis:analysis};
      done++;
-     if(done===imgs.length)openClassify();
+     if(done===imgs.length){results.forEach(function(r){if(r)pending.push(r)});openClassify()}
    });
  });
 }
@@ -1500,20 +2246,46 @@ function chipGroup(id,options,val){
  }).join("")+'</div>';
 }
 function chipVal(id){var el=$("#"+id+" .chip.on");return el?el.getAttribute("data-v"):""}
+function featureChipsHTML(id,cat,selected,autoSet){
+ var sel=selected||[],auto=autoSet||[];
+ return '<div class="chips" id="'+id+'">'+featuresForCat(cat).map(function(f){
+   var on=sel.indexOf(f)>=0,isAuto=auto.indexOf(f)>=0;
+   return '<button type="button" class="chip'+(on?" on":"")+(isAuto?" auto":"")+'" data-act="feature-pick" data-g="'+id+'" data-v="'+f+'" aria-pressed="'+(on?"true":"false")+'">'+f+'</button>';
+ }).join("")+'</div>';
+}
+function selectedFeatures(id){
+ return Array.prototype.slice.call(document.querySelectorAll("#"+id+" .chip.on")).map(function(el){return el.getAttribute("data-v")});
+}
+function refreshFeatureChips(prefix,cat,keepSelected,autoSet){
+ var box=$("#"+prefix+"-feature-wrap");
+ if(!box)return;
+ var allowed=featuresForCat(cat);
+ var sel=(keepSelected||[]).filter(function(f){return allowed.indexOf(f)>=0});
+ /* 切类别时，把自动识别里属于新类别的特点也带上 */
+ (autoSet||[]).forEach(function(f){if(allowed.indexOf(f)>=0&&sel.indexOf(f)<0)sel.push(f)});
+ box.innerHTML=featureChipsHTML(prefix+"-feature",cat,sel,autoSet||[]);
+ var lab=$("#"+prefix+"-feature-label");
+ if(lab)lab.textContent="特点标签（只显示和「"+cat+"」相关的"+(prefix==="cf"?"，✓ 为自动选中，可多选改错":"，可多选")+"）";
+}
 var editingId="";
 function openClassify(){
  var p=pending[0]; if(!p)return;
- openModal('<h2>🧸 快速归类（还剩 '+pending.length+' 张）</h2>'
- +'<div class="sub">分享版没有联网识别，我先帮你猜了颜色，你点选确认一下就行，不用打字。名字会自动拼好，也可以改。</div>'
+ var a=p.analysis||{cat:"上衣",color:p.guessColor||"奶油白",season:"春秋",thick:"中",features:["基础款"],style:"韩系",name:"",reasons:[]};
+ openModal('<h2>✨ 自动识别好了（还剩 '+pending.length+' 张）</h2>'
+ +'<div class="sub">已经在本机分析完图片并预填好，你只需确认或改错，不用自己从头选。带 ✓ 的特点是自动选中的。</div>'
  +'<img src="'+esc(p.img)+'" alt="衣服图片" style="width:100%;max-height:320px;object-fit:contain;border-radius:18px;background:var(--soft);margin-top:10px">'
- +'<label class="f">名字</label><input type="text" id="cf-name" value="">'
- +'<label class="f">分类</label>'+chipGroup("cf-cat",CATS,"上衣")
- +'<label class="f">颜色（已本地猜测：'+esc(p.guessColor)+'）</label>'+chipGroup("cf-color",COLORS,p.guessColor)
- +'<label class="f">季节</label>'+chipGroup("cf-season",SEASONS,"秋")
- +'<label class="f">厚薄（算适宜温度用）</label>'+chipGroup("cf-thick",THICKS,"中")
- +'<label class="f">特点标签（可多选，名字会自动拼好）</label><div class="chips" id="cf-feature">'
- +["荷叶边","蝴蝶结","波点","格纹","条纹","蕾丝","针织","毛绒","双排扣","修身","宽松","短款","长款"].map(function(f){return '<button type="button" class="chip" data-act="feature-pick" data-v="'+f+'">'+f+'</button>'}).join("")+'</div>'
- +'<label class="f">风格标签</label><input type="text" id="cf-style" placeholder="例如 粉色 miu系 韩系 拍照">'
+ +'<div class="auto-card"><b>🔍 本地图像分析结果</b>（分析主体色、形状、纹理和图案，不是联网 AI）<br>'
+ +'识别为：<b>'+esc(a.name||(a.color+a.cat))+'</b> · '+esc(a.cat)+' · '+esc(a.color)+' · '+esc(a.season)+' · '+esc(a.thick)+'<br>'
+ +'特点：<b>'+esc((a.features||[]).join("、")||"基础款")+'</b>'
+ +'<div class="why">'+(a.reasons||[]).map(function(r){return "· "+esc(r)}).join("<br>")+'</div></div>'
+ +'<label class="f">名字（自动拼好，可改）</label><input type="text" id="cf-name" value="">'
+ +'<label class="f">分类（已自动识别）</label>'+chipGroup("cf-cat",CATS,a.cat)
+ +'<label class="f">颜色（已自动识别：'+esc(a.color)+'）</label>'+chipGroup("cf-color",COLORS,a.color)
+ +'<label class="f">季节（已自动识别）</label>'+chipGroup("cf-season",SEASONS,a.season)
+ +'<label class="f">厚薄（已自动识别，算适宜温度用）</label>'+chipGroup("cf-thick",THICKS,a.thick)
+ +'<label class="f" id="cf-feature-label">特点标签（只显示和「'+esc(a.cat)+'」相关的，✓ 为自动选中，可多选改错）</label><div id="cf-feature-wrap">'
+ +featureChipsHTML("cf-feature",a.cat,a.features||[],a.features||[])+'</div>'
+ +'<label class="f">风格标签（已自动预填）</label><input type="text" id="cf-style" value="'+esc(a.style||"")+'" placeholder="例如 粉色 miu系 韩系 拍照">'
  +'<div class="bar"><button class="btn primary" data-act="classify-save">✅ 确认入库</button>'
  +'<button class="btn" data-act="classify-skip">跳过这张</button>'
  +'<button class="btn ghost" data-act="close-modal">先不加了</button></div>');
@@ -1522,14 +2294,17 @@ function openClassify(){
 function updateClassifyName(){
  var n=$("#cf-name"); if(!n||n.dataset.touched)return;
  var color=chipVal("cf-color")||"奶油白",cat=chipVal("cf-cat")||"上衣";
- var feats=Array.prototype.slice.call(document.querySelectorAll("#cf-feature .chip.on")).map(function(el){return el.getAttribute("data-v")});
+ var feats=selectedFeatures("cf-feature").filter(function(f){return f!=="基础款"&&f!==color}).slice(0,3);
  var catName={"裙装":"连衣裙","上衣":"上衣","下装":"下装","外套":"外套","鞋履":"鞋子","包袋":"包包","配饰":"配饰","腿袜":"腿袜","未分类":"衣服"}[cat]||cat;
+ if(cat==="裙装"&&selectedFeatures("cf-feature").indexOf("短款")>=0)catName="短裙";
  var colorName=/色$|黄$|白$/.test(color)?color:color+"色";
  n.value=colorName+feats.join("")+catName;
 }
 function openItemForm(it){
  editingId=it?it.id:"";
- it=it||{name:"",cat:"上衣",color:"粉色",season:"秋",thick:"中",style:"",img:"",reserved:""};
+ it=it||{name:"",cat:"上衣",color:"粉色",season:"秋",thick:"中",style:"",img:"",reserved:"",features:[]};
+ var formFeats=(it.features&&it.features.length)?it.features.slice()
+   :featuresForCat(it.cat).filter(function(f){return (it.style||"").indexOf(f)>=0});
  openModal('<h2>'+(editingId?"编辑单品":"手动加一件")+'</h2>'
  +(it.img?'<img src="'+esc(it.img)+'" alt="" style="width:100%;max-height:300px;object-fit:contain;border-radius:18px;background:var(--soft)">'
    :'<div class="pastezone" id="item-paste" tabindex="0" contenteditable="true"><div class="big">📋 点这里按 Ctrl+V 粘贴这件衣服的图</div><div class="sub">手机长按粘贴；也可以先保存名字，之后再补图。</div></div>')
@@ -1538,11 +2313,23 @@ function openItemForm(it){
  +'<label class="f">颜色</label>'+chipGroup("if-color",COLORS,it.color)
  +'<label class="f">季节</label>'+chipGroup("if-season",SEASONS,it.season)
  +'<label class="f">厚薄</label>'+chipGroup("if-thick",THICKS,it.thick)
+ +'<label class="f" id="if-feature-label">特点标签（只显示和「'+esc(it.cat)+'」相关的，可多选）</label><div id="if-feature-wrap">'+featureChipsHTML("if-feature",it.cat,formFeats,formFeats)+'</div>'
  +'<label class="f">风格标签</label><input type="text" id="if-style" value="'+esc(it.style)+'" placeholder="粉色 miu系 韩系">'
  +'<label class="f">预留给（填了之后自动搭配会避开，清空取消）</label><input type="text" id="if-reserved" value="'+esc(it.reserved||"")+'" placeholder="例如 演唱会 / 生日派对">'
  +'<div class="bar"><button class="btn primary" data-act="item-save">💾 保存</button>'
  +(editingId?'<button class="btn" data-act="item-rotate" data-id="'+esc(it.id)+'">🔄 转动看看</button><button class="btn danger" data-act="item-del" data-id="'+esc(it.id)+'">🗑️ 删除这件</button>':"")
  +'<button class="btn ghost" data-act="close-modal">取消</button></div>');
+}
+function applyAnalysisToItemForm(a){
+ if(!a)return;
+ [["if-cat",a.cat],["if-color",a.color],["if-season",a.season],["if-thick",a.thick]].forEach(function(pair){
+   document.querySelectorAll("#"+pair[0]+" .chip").forEach(function(c){
+     c.classList.toggle("on",c.getAttribute("data-v")===pair[1]);
+   });
+ });
+ refreshFeatureChips("if",a.cat,a.features||[],a.features||[]);
+ var nm=$("#if-name");if(nm&&!nm.value.trim())nm.value=a.name||"";
+ var st=$("#if-style");if(st&&!st.value.trim())st.value=a.style||"";
 }
 function openViewer(it){
  openModal('<h2>'+esc(it.name)+'</h2><div class="sub">'+esc(it.cat)+' · '+esc(it.color)+' · '+esc(it.season)+' · '+esc(it.thick)+' · '+esc(it.style)+'</div>'
@@ -1551,6 +2338,7 @@ function openViewer(it){
    :'<div class="empty" style="font-size:60px;padding:50px">'+CAT_ICON[it.cat]+'<div class="sub">还没图片，编辑里粘贴补图</div></div>')
  +'</div><div class="sub" style="margin-top:8px">左右拖动转动看看（单张照片没拍到的背面变不出来哦），滑杆缩放。</div>'
  +'<input type="range" id="viewer-zoom" min="70" max="180" value="100" style="width:100%">'
+ +pairHTML(it)
  +'<div class="bar"><button class="btn" data-act="viewer-spin">🔄 自动转一圈</button><button class="btn" data-act="viewer-reset">复位</button>'
  +'<button class="btn primary" data-act="item-edit" data-id="'+esc(it.id)+'">✏️ 编辑/补图</button>'
  +'<button class="btn danger" data-act="item-del" data-id="'+esc(it.id)+'">🗑️ 删除</button>'
@@ -1713,7 +2501,7 @@ document.addEventListener("click",function(e){
    var delIds=Object.keys(picked).filter(function(k){return picked[k]});
    state.items=state.items.filter(function(i){return delIds.indexOf(i.id)<0});
    draft.pieces=draft.pieces.filter(function(p){return delIds.indexOf(p.id)<0});
-   picked={};selectMode=false;save();closeModal();render();toast("删好啦 🧸");
+   picked={};selectMode=false;clearOutfitResults();save();closeModal();render();toast("删好啦 🧸");
  }
  else if(act==="item-open"){
    if(e.target.closest(".delx"))return;
@@ -1729,7 +2517,7 @@ document.addEventListener("click",function(e){
    state.items=state.items.filter(function(i){return i.id!==id});
    draft.pieces=draft.pieces.filter(function(p){return p.id!==id});
    state.outfits.forEach(function(o){o.ids=o.ids.filter(function(x){return x!==id})});
-   save();closeModal();render();toast("删好啦 🧸");
+   clearOutfitResults();save();closeModal();render();toast("删好啦 🧸");
  }
  else if(act==="item-edit"){var eit=itemById(id);if(eit)openItemForm(eit)}
  else if(act==="item-rotate"){var rit=itemById(id);if(rit)openViewer(rit)}
@@ -1739,20 +2527,34 @@ document.addEventListener("click",function(e){
    var g=el.getAttribute("data-g");
    document.querySelectorAll("#"+g+" .chip").forEach(function(c){c.classList.remove("on")});
    el.classList.add("on");
+   if(g==="cf-cat"){
+     var pa=pending[0]&&pending[0].analysis;
+     refreshFeatureChips("cf",el.getAttribute("data-v"),selectedFeatures("cf-feature"),pa?pa.features:[]);
+   }
+   if(g==="if-cat")refreshFeatureChips("if",el.getAttribute("data-v"),selectedFeatures("if-feature"),[]);
    if(g.indexOf("cf-")===0)updateClassifyName();
  }
  else if(act==="classify-save"){
    var p=pending.shift();
    var name=$("#cf-name").value.trim()||(chipVal("cf-color")+chipVal("cf-cat"));
-   state.items.unshift({id:uid(),name:name,cat:chipVal("cf-cat"),color:chipVal("cf-color"),season:chipVal("cf-season"),thick:chipVal("cf-thick"),style:$("#cf-style").value.trim(),img:p?p.img:"",reserved:""});
-   save();toast("「"+name+"」入库啦 💗");
+   var feats=selectedFeatures("cf-feature");
+   var styleTxt=$("#cf-style").value.trim();
+   feats.forEach(function(f){if(styleTxt.indexOf(f)<0)styleTxt=(styleTxt+" "+f).trim()});
+   var newId=uid();
+   state.items.unshift({id:newId,name:name,cat:chipVal("cf-cat"),color:chipVal("cf-color"),season:chipVal("cf-season"),thick:chipVal("cf-thick"),style:styleTxt,features:feats,img:p?p.img:"",reserved:"",createdAt:Date.now()});
+   newlyAddedIds[newId]=1;clearOutfitResults();
+   save();toast("「"+name+"」入库啦，下一批随机搭配会优先带上它 💗");
    if(pending.length)openClassify();else{closeModal();view="wardrobe";sub="";render("fade")}
  }
  else if(act==="classify-skip"){pending.shift();if(pending.length)openClassify();else closeModal()}
  else if(act==="item-save"){
-   var data={name:$("#if-name").value.trim()||"未命名衣服",cat:chipVal("if-cat"),color:chipVal("if-color"),season:chipVal("if-season"),thick:chipVal("if-thick"),style:$("#if-style").value.trim(),reserved:$("#if-reserved").value.trim()};
+   var ifFeats=selectedFeatures("if-feature");
+   var ifStyle=$("#if-style").value.trim();
+   ifFeats.forEach(function(f){if(ifStyle.indexOf(f)<0)ifStyle=(ifStyle+" "+f).trim()});
+   var data={name:$("#if-name").value.trim()||"未命名衣服",cat:chipVal("if-cat"),color:chipVal("if-color"),season:chipVal("if-season"),thick:chipVal("if-thick"),style:ifStyle,features:ifFeats,reserved:$("#if-reserved").value.trim()};
    if(editingId){var cur=itemById(editingId);Object.assign(cur,data);if(window.__pendingItemImg){cur.img=window.__pendingItemImg;window.__pendingItemImg=""}}
-   else{data.id=uid();data.img=window.__pendingItemImg||"";window.__pendingItemImg="";state.items.unshift(data)}
+   else{data.id=uid();data.img=window.__pendingItemImg||"";data.createdAt=Date.now();window.__pendingItemImg="";state.items.unshift(data);newlyAddedIds[data.id]=1}
+   clearOutfitResults();
    save();closeModal();render();toast("保存好啦 💗");
  }
  else if(act==="go-canvas"){view="canvas";canvasSeg="main";sub="";render("in-right")}
@@ -1819,7 +2621,7 @@ document.addEventListener("click",function(e){
    var alt=state.items.filter(function(i){return !draft.pieces.some(function(p){return p.id===i.id})})[0];
    $("#canvas-advice").innerHTML=makeupHTML(items2)+'<div class="note">✨ 换一件更好：'+esc(tip)+(alt?'<br>可以试试换上「'+esc(alt.name)+'」，点下面单品就能换。':"")+'</div>'+poseHTML(2);
  }
- else if(act==="open-outfit"||act==="to-canvas"){
+ else if(act==="open-outfit"||act==="to-canvas"||act==="pair-canvas"){
    if(act==="open-outfit"){
      var o=state.outfits.find(function(x){return x.id===id});
      if(o)draft={id:o.id,name:o.name,bg:o.bg==="cream"?"cream":"pink",
@@ -1829,7 +2631,21 @@ document.addEventListener("click",function(e){
      draft={id:"",name:"我的搭配",bg:"pink",
        pieces:defaultPieces(cids.map(itemById).filter(Boolean)),sel:""};
    }
+   if(act==="pair-canvas")closeModal();
    view="canvas";canvasSeg="main";sub="";render("in-right");
+ }
+ else if(act==="pair-gen"){
+   var seedIds=el.getAttribute("data-ids").split(",").filter(Boolean);
+   var seedItems=seedIds.map(itemById).filter(Boolean);
+   var sets2=autoOutfits({count:3,temp:todayTemp,includeAll:todayIncludeAll,seedIds:seedIds});
+   if(!sets2.length)sets2=autoOutfits({count:3,temp:todayTemp,includeAll:true,seedIds:seedIds});
+   var miss=seedItems.length?pairRecommendations(seedItems[0]).missing:[];
+   openModal('<h2>✨ 以「'+esc(seedItems.map(function(i){return i.name}).join(" + "))+'」搭的整套</h2>'
+    +'<div class="sub">从全部衣柜随机轮换生成的，每套都带这件'+(seedItems.some(isDressItem)?'（连衣裙不叠下装）':'')+'。换一批会换其他单品。</div>'
+    +(sets2.length?sets2.map(function(st2,ix){return outfitCardHTML(st2,ix,todayTemp)}).join("")
+      :'<div class="empty">还搭不成套'+(miss.length?'，缺'+esc(miss.join("、")):'，衣柜衣服太少')+'。先补一件'+esc(miss[0]||"基础款")+'再来 🧸</div>')
+    +'<div class="bar"><button class="btn" data-act="pair-gen" data-ids="'+esc(seedIds.join(","))+'">🔀 换一批</button>'
+    +'<button class="btn ghost" data-act="close-modal">关闭</button></div>');
  }
  else if(act==="outfit-del"){
    var oo=state.outfits.find(function(x){return x.id===id});
@@ -1857,7 +2673,7 @@ document.addEventListener("click",function(e){
    searchCity=$("#search-city")?$("#search-city").value.trim():"";
    searchStyle=$("#search-style")?$("#search-style").value.trim():"";
    searchOcc=$("#search-occ")?$("#search-occ").value.trim():"";
-   searchResults=autoOutfits({count:3,keyword:[searchKw,searchStyle,searchOcc].join(" "),temp:searchTemp});
+   searchResults=autoOutfits({count:3,keyword:[searchKw,searchStyle,searchOcc].join(" "),temp:searchTemp,includeAll:searchIncludeAll});
    render();scrollToResult();
  }
  else if(act==="copy-kw"){
@@ -1871,7 +2687,19 @@ document.addEventListener("click",function(e){
    todayOcc=$("#today-occ")?$("#today-occ").value.trim():"";
    todayStyle=$("#today-style")?$("#today-style").value.trim():"";
    if(todayCity&&todayTemp==="")toast("填一下"+todayCity+"现在多少度，我按温度帮你搭 🌡️");
-   todayResults=autoOutfits({count:3,temp:todayTemp,keyword:[todayOcc,todayStyle].join(" ")});
+   todayResults=autoOutfits({count:3,temp:todayTemp,keyword:[todayOcc,todayStyle].join(" "),includeAll:todayIncludeAll});
+   render();scrollToResult();
+ }
+ else if(act==="today-include-all"){
+   todayIncludeAll=!todayIncludeAll;
+   todayTemp=$("#today-temp")?$("#today-temp").value:todayTemp;
+   todayResults=autoOutfits({count:3,temp:todayTemp,keyword:[todayOcc,todayStyle].join(" "),includeAll:todayIncludeAll});
+   render();scrollToResult();
+ }
+ else if(act==="search-include-all"){
+   searchIncludeAll=!searchIncludeAll;
+   searchTemp=$("#search-temp")?$("#search-temp").value:searchTemp;
+   searchResults=autoOutfits({count:3,keyword:[searchKw,searchStyle,searchOcc].join(" "),temp:searchTemp,includeAll:searchIncludeAll});
    render();scrollToResult();
  }
  else if(act==="gen-trip"){
@@ -1905,10 +2733,10 @@ document.addEventListener("click",function(e){
  }
  else if(act==="special-del"){state.specials=state.specials.filter(function(s){return s.id!==id});save();render()}
  else if(act==="special-outfit"){
-   searchKw=el.getAttribute("data-n");searchResults=autoOutfits({count:3,keyword:searchKw});view="inspo";inspoSeg="search";sub="";render("in-right");
+   searchKw=el.getAttribute("data-n");searchResults=autoOutfits({count:3,keyword:searchKw,includeAll:searchIncludeAll});view="inspo";inspoSeg="search";sub="";render("in-right");
  }
  else if(act==="trend-replicate"){
-   var sets=autoOutfits({count:1,keyword:el.getAttribute("data-k")});
+   var sets=autoOutfits({count:1,keyword:el.getAttribute("data-k"),commit:false});
    var box=el.closest(".trend").querySelector("[id^='trend-']");
    if(box)box.innerHTML=sets.length?outfitCardHTML(sets[0],0,""):'<div class="empty">衣柜还不够复刻，先加几件基础款。</div>';
  }
@@ -1933,12 +2761,12 @@ document.addEventListener("click",function(e){
    if(unlockAudio()){openingPlayed=true;sfx("harp");toast("梦幻竖琴来啦 🎵")}
    else toast("点一下屏幕再试听哦 🎵");
  }
- else if(act==="feature-pick"){el.classList.toggle("on");updateClassifyName()}
+ else if(act==="feature-pick"){el.classList.toggle("on");el.setAttribute("aria-pressed",el.classList.contains("on")?"true":"false");if(el.getAttribute("data-g")==="cf-feature")updateClassifyName()}
  else if(act==="download-self")downloadSelf(false);
  else if(act==="export-backup")downloadBlob(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),"小衣橱备份.json");
  else if(act==="import-backup")$("#import-input").click();
  else if(act==="reset-all")confirmModal("清空全部数据？","衣服、搭配、日历都会清空，恢复成空衣橱。建议先导出备份。","reset-yes");
- else if(act==="reset-yes"){var keepSound=state.sound;state=seedState();state.sound=keepSound;draft={id:"",name:"我的搭配",bg:"pink",pieces:[],sel:""};save();closeModal();render();toast("清空好啦，重新开始 🧸")}
+ else if(act==="reset-yes"){var keepSound=state.sound;state=seedState();state.sound=keepSound;newlyAddedIds={};clearOutfitResults();todayIncludeAll=false;searchIncludeAll=false;draft={id:"",name:"我的搭配",bg:"pink",pieces:[],sel:""};save();closeModal();render();toast("清空好啦，重新开始 🧸")}
 });
 /* 粘贴 / 拖拽 / 上传 */
 document.addEventListener("paste",function(e){
@@ -1956,9 +2784,10 @@ document.addEventListener("paste",function(e){
  e.preventDefault();
  var inItemForm=$("#item-paste")&&document.activeElement===$("#item-paste");
  if(inItemForm){
-   processImageFile(files[0],function(data){
+   processImageFile(files[0],function(data,guess,analysis){
      window.__pendingItemImg=data;
-     $("#item-paste").innerHTML='<img src="'+esc(data)+'" alt="衣服图片" style="width:100%;max-height:280px;object-fit:contain;border-radius:14px"><div class="sub">图片贴好啦，保存就会带上它 💗</div>';
+     applyAnalysisToItemForm(analysis);
+     $("#item-paste").innerHTML='<img src="'+esc(data)+'" alt="衣服图片" style="width:100%;max-height:280px;object-fit:contain;border-radius:14px"><div class="sub">自动识别为「'+esc(analysis?analysis.name:"")+'」，分类颜色特点已预填，确认后保存 💗</div>';
    });
    return;
  }
@@ -1975,7 +2804,7 @@ $("#import-input").addEventListener("change",function(e){
  var f=e.target.files[0];if(!f)return;
  var r=new FileReader();
  r.onload=function(){
-   try{var data=JSON.parse(r.result);if(data&&data.items){state=sanitizeState(data);save();render();toast("备份导入好啦 💗")}else toast("这个备份文件不对哦")}
+   try{var data=JSON.parse(r.result);if(data&&data.items){state=sanitizeState(data);newlyAddedIds={};clearOutfitResults();save();render();toast("备份导入好啦 💗")}else toast("这个备份文件不对哦")}
    catch(err){toast("备份文件读不出来")}
  };
  r.readAsText(f);e.target.value="";
