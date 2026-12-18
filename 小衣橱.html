@@ -27,12 +27,12 @@ input,select,textarea{font-size:16px}
 background-image:radial-gradient(#f6c9d8 1.8px,transparent 2.2px),radial-gradient(#fff 1.6px,transparent 2px);background-size:32px 32px,32px 32px;background-position:0 0,16px 16px;
 box-shadow:0 0 44px rgba(160,60,95,.28);position:relative;overflow:hidden}
 #appbar{flex:none;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;
-background:rgba(255,247,250,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:30}
-#appbar .brand{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
-#appbar .brand .logo{width:36px;height:36px;flex:none;border-radius:11px;box-shadow:0 3px 9px rgba(201,79,120,.28)}
-#appbar .brand .t{font-size:19px;font-weight:800;color:var(--deep);letter-spacing:.04em;line-height:1.15}
-#appbar .brand .s{font-size:11px;color:var(--muted);letter-spacing:.14em}
-#appbar .pagetitle{flex:1;text-align:center;font-size:17px;font-weight:800;color:var(--ink);margin-right:44px}
+background:#ffffff;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid var(--line);box-shadow:none;opacity:1;transform:none;filter:none;animation:none;z-index:30}
+#appbar .brand{display:flex;align-items:center;gap:9px;flex:1;min-width:0;opacity:1;transform:none;filter:none;animation:none}
+#appbar .brand .logo{width:36px;height:36px;flex:none;border-radius:11px;box-shadow:none;filter:none;opacity:1;transform:none;animation:none}
+#appbar .brand .t{font-size:20px;font-weight:700;font-synthesis:none;color:#9e2547;letter-spacing:0;line-height:1.15;text-shadow:none;filter:none;opacity:1;transform:none;animation:none;-webkit-font-smoothing:auto}
+#appbar .brand .s{font-size:11px;font-weight:600;color:#8a4a5f;letter-spacing:.08em;text-shadow:none;filter:none;opacity:1;transform:none;animation:none;-webkit-font-smoothing:auto}
+#appbar .pagetitle{flex:1;text-align:center;font-size:17px;font-weight:700;font-synthesis:none;color:#4a2432;margin-right:44px;text-shadow:none;filter:none;opacity:1;transform:none;animation:none;-webkit-font-smoothing:auto}
 .iconbtn{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--deep);
 display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(201,79,120,.10);transition:transform .12s,background .12s}
 .iconbtn svg{width:21px;height:21px}
@@ -40,12 +40,12 @@ display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba
 .iconbtn.plus{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 5px 14px rgba(232,106,146,.42)}
 #app{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
 #app::-webkit-scrollbar{display:none}
-.screen{padding:14px 14px 28px}
+.screen{padding:14px 14px 10px}
 .screen>*:first-child{margin-top:0!important}
-#tabs{flex:none;display:flex;background:rgba(255,250,252,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-border-top:1px solid var(--line);padding:6px 6px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:30}
+#tabs{flex:none;display:flex;background:#ffffff;backdrop-filter:none;-webkit-backdrop-filter:none;
+border-top:1px solid var(--line);padding:2px 6px calc(6px + var(--bottom-padding,0px));z-index:30}
 #tabs button{flex:1;border:0;background:none;font-size:11.5px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;
-padding:5px 0 3px;border-radius:16px;min-height:52px;transition:transform .12s,color .15s}
+padding:3px 0 1px;border-radius:16px;min-height:48px;transition:transform .12s,color .15s}
 #tabs button svg{width:24px;height:24px}
 #tabs button:active{transform:scale(.9)}
 #tabs button.on{color:var(--deep);font-weight:800}
