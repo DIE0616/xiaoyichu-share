@@ -413,11 +413,11 @@ input[type=range]:active{transform:scaleY(1.25)}
 @media (max-width:420px){.pair-grid{grid-template-columns:repeat(2,1fr)}}
 
 /* ---- 解锁码门（售卖版） ---- */
-#unlock-gate{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:22px;
+#unlock-gate{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:22px;padding-bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
 background:#f9c9da;background-image:radial-gradient(#fff 13px,transparent 14px),radial-gradient(#f6b8cd 7px,transparent 8px);
 background-size:74px 74px,74px 74px;background-position:0 0,37px 37px;transition:opacity .45s ease,visibility .45s}
 #unlock-gate.done{opacity:0;visibility:hidden;pointer-events:none}
-#unlock-gate .ug-card{width:min(400px,100%);background:rgba(255,250,252,.96);border:2px solid #fff;border-radius:30px;
+#unlock-gate .ug-card{width:min(400px,100%);max-height:100%;overflow-y:auto;background:rgba(255,250,252,.96);border:2px solid #fff;border-radius:30px;
 box-shadow:0 24px 54px rgba(160,50,90,.30);padding:30px 26px 24px;text-align:center}
 #unlock-gate .ug-wardrobe{width:104px;height:104px;margin:0 auto 4px;display:block;filter:drop-shadow(0 10px 18px rgba(160,50,90,.25))}
 #unlock-gate .ug-name{font-size:27px;font-weight:800;color:#b23a5e;letter-spacing:.2em;text-indent:.2em}
@@ -435,6 +435,16 @@ background:linear-gradient(135deg,#f08bb0,#e86a92);box-shadow:0 8px 20px rgba(23
 #unlock-gate button:disabled{opacity:.55}
 #unlock-gate .ug-err{min-height:21px;font-size:13.5px;font-weight:700;color:var(--red)}
 #unlock-gate .ug-note{font-size:12px;line-height:1.7;color:var(--muted);margin-top:4px}
+#unlock-gate .ug-legal{margin-top:14px;padding-top:12px;border-top:1px dashed var(--soft2);text-align:left}
+#unlock-gate .ug-legal h2{font-size:12.5px;font-weight:800;color:var(--deep);margin:0 0 5px}
+#unlock-gate .ug-legal p{font-size:11.5px;line-height:1.75;color:#8a5f6f;margin:0 0 8px}
+#unlock-gate .ug-legal p:last-child{margin-bottom:0}
+.copyright{margin-top:16px;padding:14px 6px 2px;border-top:1px dashed var(--soft2);text-align:center}
+.copyright .cr-main{font-size:12.5px;font-weight:800;color:var(--deep);line-height:1.6}
+.copyright .cr-sub{font-size:11.5px;line-height:1.75;color:#8a5f6f;margin-top:4px}
+.copyright .cr-mail,#unlock-gate .ug-legal .ug-mail{font-size:11.5px;line-height:1.75;color:#8a5f6f;margin-top:4px}
+.copyright .cr-mail a,#unlock-gate .ug-legal .ug-mail a{color:var(--deep);font-weight:700;text-decoration:none;word-break:break-all}
+@media (max-width:600px){#unlock-gate .ug-card{padding:20px 20px 18px}#unlock-gate .ug-wardrobe{width:72px;height:72px}#unlock-gate .ug-name{font-size:23px}#unlock-gate .ug-tip{margin:10px 2px}#unlock-gate .ug-legal{margin-top:10px;padding-top:9px}}
 @keyframes ugShake{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 #unlock-gate .ug-card.shake{animation:ugShake .42s ease}
 @media (prefers-reduced-motion:reduce){#unlock-gate .ug-card.shake{animation:none}}
@@ -510,7 +520,14 @@ background:linear-gradient(135deg,#f08bb0,#e86a92);box-shadow:0 8px 20px rgba(23
 <div class="ug-err" id="ug-err" role="alert"></div>
 <button type="submit" id="ug-btn">解锁进入 💗</button>
 </form>
-<p class="ug-note">解锁后这台手机不用再输；换手机或清理浏览器数据后需要重新输入，请保管好你的解锁码，不要分享给别人哦。</p>
+<p class="ug-note">第一次解锁需要联网核销，解锁后这台手机不用再输；请保管好你的解锁码，不要分享给别人哦。</p>
+<div class="ug-legal">
+<h2>购买须知</h2>
+<p>本产品为虚拟产品，解锁码发出并解锁后不支持退款，请确认需要再购买。换手机、清理浏览器数据或解锁码丢失时，请联系卖家处理，不要把链接和解锁码发给别人代试。</p>
+<h2>版权声明</h2>
+<p>© 2026 DIE0616 小衣橱 · 本站为付费产品，一人一码，仅供购买者本人使用；禁止转发链接与解锁码、禁止复制/转卖/商用，违者保留追究权利。</p>
+<p class="ug-mail">联系邮箱：<a href="mailto:dieee0616@gmail.com">dieee0616@gmail.com</a></p>
+</div>
 </div>
 </div>
 <div id="modal-root"></div>
@@ -520,92 +537,83 @@ background:linear-gradient(135deg,#f08bb0,#e86a92);box-shadow:0 8px 20px rgba(23
 <input type="file" id="import-input" accept=".json,application/json" hidden>
 
 <script>
-/* 解锁码门：页面里只存解锁码的 SHA-256 哈希，不存明文；解锁成功后本机记住 */
+/* 解锁码门：真核销——联网 POST 到核销后台，ok 才解锁并在本机记住；已解锁不重复核销 */
 (function(){
 "use strict";
-var HASHES=["84d8d6b3f90e5ac7833292adc3acd682736a77f1806634c4c04716998bcadfc8","7ace0d70af4f0cf1a9e89f49b9ef96f061c31c3f30928eb7294dff1c5c3490ca","e984c56a146ae93611c4f6123bdaa6a8491e27889fc17e32dda36ff6d569f5e0","22926046b4eb727df687b0af3aadfc3ff0754294f64d55147e1a7652edaa9d82","1bbc11863805c5c86570171517d8a0e2b313d6ee3b996ee3a2796718b792ab4b","fbc4c36676bef759985fe0c54586d2293c2f8f4644c35013270c013cb6710834","395969f52e6ceb9b1e0640c30bae9123d407fcd88a4340047c73389a355d53e6","5f9d0e19d969f6e5622987ab37633d8f5ff50f45b50a57b8b6cd299edca81f61","746d731bf8626301fbbf60719630d768c3f341c4c327d0aca1e39696eedd335d","b96aecfe6bc75c2110ebffb37d403a8834f66c65dc7d69cf1a2b4a8ea7456edd","ddb9a71650f39fd2c1dcc5554047662c7c0643ba33e73c1c3ec70ef6f1c3b1eb","06b9455323cf1078e9b33d2d01799b9e036bbd753d7e8d4fbe85e1f228c95657","d5bdac2f82e65f2a92b5c300686ece19c7375a62a5918142967c16d0a11ec6b5","2e71c725565473e5552c98f0ddb2ca95a7546dac0f624a48494ef305fb2f3d44","9edd168711cc180d8d5d0449425d0ecb9b1a75e621c5bbc51ff0037205605e25","27687d6f688943f451978fb7cc57d3c65125d239960973bcdf7bbcf181549052","eb5b0b5a5167cc11f8beb93060390a4a8f8ca52aea700405bca49a967edc262a","d3587ea22b290ddd1037e8807dfdae5583555c307dd165e1d45a8e10e69e057a","97a42ff00ed9fab90a0edbf3d9aca969d7895d7c235eb3a746fc2d6b4db9e0b6","fd30c2dd45f9e79c8d14567e37c11d900ec1a3273a2dc00d6a3cddc4458b9909","0c6184fe114e9e409579ac890bec919315540fa1d4e17fbed07015d024bc1c7e","7c156702582cb145f02557a01c3c7457272b3b904fbe0020c6ba0697ddbcbcfe","944f571f54e5eb2084a575b85b819815f93da6a1305ea439605a3deb8a211961","d432f882808a9ae73335b6d21b65473706ef83b60e5837591436a62a63f5634e","c3ee9b3f5f386ce6dfcdd68d85e88532d5abadc573dad308bba3e4e059b7d48a","54198a2b570d198681553cfbf9cbf47b523f4be75a60a63244515d7a8eaf3ab8","10ef693e3e88f8d47b9eb95a276262d87870650ca68da51fcef6cb4caee72634","a130756a5dc65a608bfbf22a6c24a60ad1b8143d992c421b465a315cdb11348c","ad28572bb4d239574c301de853d739dddcba49c02030fe324006304f66287fdd","d032b311a3a07e29dc62e921a85358ca90a8bff46edc960d486abe95863f48ce","16b0de148363fd585d6b2ce803a848eb91e599cf516c86f21159d2d82d1cadc1","b63de90f8afc474c6bed741c29ccdb5eb44dfa09378d0c1d1c89d769a40458f9","1655f305abf451d878a7c01e54c09537f7f854ddcb1904c80dd12f18fb2f1929","3355579ac66320e9f1db5794cdcddcbf7479db3e7d49e19f3b6e0e79aaab6d11","21c8fc57968b284e322f7cc829a74b57f590174da758003bc9c6f1f9528ab6ec","4b5038c058e9e3a61f07c43c797835e1b9a92c2951f62675d289e77bd39fdd7d","9a0f10430ee2bb754bb289f4f5aa8c19802eb1fdff9262dd3ba1a3c99ac5cd83","8891dc4a24d946633825d5b6bf0584cc2fef9168bfc2fd4bca28f218b33f9065","8e8ecfc58eb033ff8f49e6c514d1b143bbdd1a5aa9b6327ae7ee5449a6374e48","2203f11735472346ad1db5d7cb51da26e16eb871993ed0094e779f11ac76e1ad","ce89a830b5e1aaf2d41209449c9233a46a68d8aabd5b3bc80169bfc28a1ba198","4f1c5cac9a5212cc3390c17f5f9a9a36603e54f7dd6fe23361868a66ce6266c5","f43b6c5b50a21188e9494dfe1cd26d9608ea7ccfbace45950b8d761876009594","45e89f9090da59f2bc0e4a309cae479001b30d20dca0e4debd9ce0bce5dd84b3","42bd19bbce4db54a1f9ec6617f34cefd14d6eb585bb19a513e81edbb8ac0d411","23ad2612d742515eb98c77df05bf040537a322d5b48311dd6f1d3b30331be19b","94ac3bbbb7b5b6d2115bf44a7845cd041449fef95823368ecc1dc545776f6d08","db1006632df6340ebf31c308842671fdbe606694b742af1dd22b137d743fe25b","4986760e9e2ab5d6c4b9e7d94b8abc6cb32a217d160bf1eeea4c8c8902c32422","5aeb9db77dac34f0cb966c2500a4a77331cd8d67c05eecf8c6f3b5d52bf4a843","dfaae585317fd2c389e145ce7d5238a99c7aac4ccae8b13c5af87519047b10c5","d7263ca8eebf1484a1165b35b06f13aa318e4766a67d9092b6936010218d2864","045eafe01ecd2d608037dcfd22d5f7c968707fc6e8f57a253b229d7fd37ba4fa","bc238f6c8d29717b3db5284e4cf06734a38c69f044771c7be8e5aebc48988c82","fbdb3e6809ce3f6c5f3e249a86b73394557e6fc712748112d9eeee8f8c93f4b3","cf443730cf8ca9ea8ae5c499242afef653567646531021e9b2a7caaab372bde7","07bab89546a98cf28664b196603466b12ccfb865bd9a20c93d0d6bceda3478b2","600aefb4dea7e1098ac66c05247c05eb2623dc7dd93b2fd295d57a8e22fb449d","350a2b4eacdf90e7b6a4804514621eb1aa8afebb6c312dcb36c0a9cca7ccc2a2","800b9cdee4828cb675783be9e38497ccfe1466ce4258fd9da3ed52c84354ec29","8647697cb761ed07d6bc4058d6bdba0be113c11e7dc0db3341be4ba0ada7dbdf","17054c404ac34437e3dc8da831b9adb9f058fe5b7202297d0bc60f396e97537d","53784f1775e93531c3b92116dc1032e5f8eec3176c86b418b1cfed650bdc429c","8fd5824025a484ac960bdeee14d809acdf11c93477dfc2d4fc0020bea5df20d9","63508b09ccfad7dc8681c941d6fe25d051965e1697ed6973112e12608e3201a6","1cfdb6ff647482ffe391116bfa86a07ede02ff64ed4fe2042788d15694c8c598","46c2486bcf80a2932842ac69cf7cad1f80d26ccb1293c17109b68c23e2427ce6","9b218fd9cc237fac1f90a5cb93fd8b0c527f22fe134161e43e2434a0364071ba","0325a4ff75e75fd6358d171535ce7ad1512b07fc854873a66156ade5211d1ae7","b0023eab4445d3c281e951eab5ba3c310d444b4a5fc99064ad0498fa90aad222","0d9daa600ec925051a095160a004d4e4d6f4380a2d817b0aa27c86bb7af0b289","98b71b8a52735511aa3adb8f79fa079ced1247b09a01fe249e1a9e1a5ba8f481","7c6b4f307d692b6635029d8a2babdfdd0bb4d571e78bd34915cb4d2933a5a9a0","d730d620c5bf2f9883342de10f9ff3487b4a80c4cbaa4bba514f3bb3cd963e9d","cd89897fa76147197f0f3696eadd57b2b63fac01baaad403de834874a85f6b87","94ecb1ddbf5c18612136172f7d6b0a406c83f3b4b89fea9b825a2f4bd730758b","a971ad442516d4c22ce0b5b693675370eeff8df853def04f94a5862a51529cbd","eaff16f064135aa27f641b72855fed60f375227b55d432ce1747ec50da13ea77","b9884bbfa571eb836af901c11c8dab2aa87376c739b04357c6c1a9760b258e40","865f28e01ee5e919ebc09d355113c268b2ef05ac76951a91ed4de25e639a3884","616718a5bce77b4a5d7701de4f66cd2c84bfeb7b0b3430642894b4b005c10047","27b0c1e8df03678d0f1ebf4a6e70433040afb30991f8af96d63d90d8b63b846f","3a5267d331c1790064c99d34b0ac71a5ca0c8b09bed991fc7c2513f6ac8dfe67","f0bcaa984bc18f786e2c0c9e8fd2b46902261a14b3edb50ea3bfefa9cc754a42","34a7e7a3e03ade392ff99937ba18cd7ffb0f60d39e5d79c401b855382fc20dc6","f654b70b69b7a49166804e1e80ef536d5c34ff2acb9148a729da2e8f5327119b","66e507666a31c597bdaa5473cc2ad4ed021084a19989ab348506cf5da33f8e80","65d948ef23a378d80b7959578c0fe46878ae65d6f90086212598255b025a6be3","052becf7bff1563f42655bcc82a40c941e163f1141fab0cd85e358498f1f6af6","2f9ca627bda91002129868b55d5964bade2453555695511218609617d06d3657","88658e44a9e01423c64d18a576043e0bbf9488d9694bbd85fa99c9bc0ae506f2","dfb45ba4214ce2c2199b82709c77ee44266eedc074b4ff074eba3cd5a9035290","65fa81974cab23567512d12c5d129d697bad96f2b47a794ac3e71cdf9baaf8fb","a8d85396a5b8de54e9b6df6d2eb56bc6e6595e36bcb89c0931025f7c7a6211f1","cc6241e6215b4b5548b4b3046478de8ca12e4e83009f3f6016fb380c19eb7393","588097836f54b00d081af47c276c8cce38bbff51767638ea2993428f6809e6af","cf3e12f2fdc355a743cf8e70d896bfe55bc5fecdf479a227b70dcfac47912480","5801f3b3c83c315e1909c73809ab3227d88a66c351e4e6b4b04ba17d0a56db67","4977cea3249a61986dff5d64ffa065714b47390a5b071c16a6d0f896ff6e531c","259fcc165c5aabea62579daa25d047b0ee3bc01036f126fd6c2cfd143a9d7fb0"];
-var KEY="xiaoyichu_unlock_v1";
+var KEY="xiaoyichu_unlock_v2",OLD_KEY="xiaoyichu_unlock_v1",DEVICE_KEY="xiaoyichu_device_v1";
+var REDEEM_URL="https://xiaoyichu-codes.dieee0616.workers.dev/redeem";
 var gate=document.getElementById("unlock-gate");
-function sha256(ascii){
- var rr=function(v,a){return (v>>>a)|(v<<(32-a))};
- var maxWord=Math.pow(2,32),i,j,result="";
- var words=[],bitLen=ascii.length*8;
- var hash=sha256.h=sha256.h||[],k=sha256.k=sha256.k||[];
- var primeCounter=k.length,isComposite={};
- for(var candidate=2;primeCounter<64;candidate++){
-  if(!isComposite[candidate]){
-   for(i=0;i<313;i+=candidate)isComposite[i]=candidate;
-   hash[primeCounter]=(Math.pow(candidate,.5)*maxWord)|0;
-   k[primeCounter++]=(Math.pow(candidate,1/3)*maxWord)|0;
+function storeGet(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
+function storeSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+/* 已解锁用户直接进入，不重复核销；旧版已解锁的本机记录一并迁移 */
+if(storeGet(KEY)==="1"){gate.classList.add("done");return}
+var oldSaved=storeGet(OLD_KEY);
+if(/^[0-9a-f]{64}$/i.test(oldSaved)){storeSet(KEY,"1");gate.classList.add("done");return}
+var deviceCache="";
+function deviceId(){
+ if(deviceCache)return deviceCache;
+ var d=storeGet(DEVICE_KEY);
+ if(!d){
+  if(window.crypto&&crypto.randomUUID)d=crypto.randomUUID();
+  else if(window.crypto&&crypto.getRandomValues){
+   var buf=new Uint8Array(16);crypto.getRandomValues(buf);d="";
+   for(var i=0;i<buf.length;i++)d+=("0"+buf[i].toString(16)).slice(-2);
+  }else{
+   d="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,12)+Math.random().toString(36).slice(2,12);
   }
+  storeSet(DEVICE_KEY,d);
  }
- ascii+="\x80";
- while(ascii.length%64-56)ascii+="\x00";
- for(i=0;i<ascii.length;i++){
-  j=ascii.charCodeAt(i);if(j>>8)return "";
-  words[i>>2]|=j<<((3-i)%4)*8;
- }
- words[words.length]=(bitLen/maxWord)|0;
- words[words.length]=bitLen;
- for(j=0;j<words.length;){
-  var w=words.slice(j,j+=16),oldHash=hash;
-  hash=hash.slice(0,8);
-  for(i=0;i<64;i++){
-   var w15=w[i-15],w2=w[i-2];
-   var a=hash[0],e=hash[4];
-   var temp1=hash[7]
-    +(rr(e,6)^rr(e,11)^rr(e,25))
-    +((e&hash[5])^((~e)&hash[6]))
-    +k[i]
-    +(w[i]=(i<16)?w[i]:(w[i-16]
-      +(rr(w15,7)^rr(w15,18)^(w15>>>3))
-      +w[i-7]
-      +(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
-   var temp2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
-   hash=[(temp1+temp2)|0].concat(hash);
-   hash[4]=(hash[4]+temp1)|0;
-  }
-  for(i=0;i<8;i++)hash[i]=(hash[i]+oldHash[i])|0;
- }
- for(i=0;i<8;i++){
-  for(j=3;j+1;j--){
-   var b=(hash[i]>>(j*8))&255;
-   result+=((b<16)?"0":"")+b.toString(16);
-  }
- }
- return result;
+ deviceCache=d;
+ return d;
 }
-function hashOf(code){return sha256("xiaoyichu-unlock-v1:"+code.replace(/[^A-Za-z0-9]/g,"").toUpperCase())}
-var saved="";
-try{saved=localStorage.getItem(KEY)||""}catch(e){}
-if(HASHES.indexOf(saved)>=0){gate.classList.add("done");return}
 var form=document.getElementById("ug-form"),input=document.getElementById("ug-input"),
     err=document.getElementById("ug-err"),btn=document.getElementById("ug-btn"),
-    card=gate.querySelector(".ug-card"),wrong=0,lockUntil=0;
+    card=gate.querySelector(".ug-card"),wrong=0,lockUntil=0,busy=false;
+function shake(){card.classList.remove("shake");void card.offsetWidth;card.classList.add("shake")}
+function finish(){busy=false;btn.disabled=false;btn.textContent="解锁进入 💗"}
 form.addEventListener("submit",function(ev){
  ev.preventDefault();
+ if(busy)return;
  var now=Date.now();
  if(now<lockUntil){err.textContent="输错太多次啦，等 "+Math.ceil((lockUntil-now)/1000)+" 秒再试 🥺";return}
- var code=input.value.replace(/[^A-Za-z0-9]/g,"").toUpperCase();
- if(!code){err.textContent="先输入解锁码哦 🎀";input.focus();return}
- var h=hashOf(code);
- if(HASHES.indexOf(h)>=0){
-  try{localStorage.setItem(KEY,h)}catch(e){}
-  err.textContent="";
-  gate.classList.add("done");
- }else{
-  wrong++;
-  card.classList.remove("shake");void card.offsetWidth;card.classList.add("shake");
-  if(wrong>=5){lockUntil=Date.now()+30000;wrong=0;err.textContent="解锁码不对，输错太多次啦，30 秒后再试 🥺"}
-  else err.textContent="解锁码不对哦，再检查一下大小写和数字 🥺";
-  input.select();
+ var raw=input.value.trim().toUpperCase();
+ var compact=raw.replace(/[^A-Z0-9]/g,"");
+ if(!compact){err.textContent="先输入解锁码哦 🎀";input.focus();return}
+ /* 统一成 XYC-XXXX-XXXX 再送核销，漏打横线/空格也能认 */
+ var code=/^XYC[A-Z0-9]{8}$/.test(compact)?("XYC-"+compact.slice(3,7)+"-"+compact.slice(7,11)):raw;
+ busy=true;btn.disabled=true;btn.textContent="核销中…";err.textContent="";
+ var opts={method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({code:code,device:deviceId()})};
+ var timer=null;
+ if(window.AbortController){
+  var ctrl=new AbortController();opts.signal=ctrl.signal;
+  timer=setTimeout(function(){ctrl.abort()},15000);
  }
+ fetch(REDEEM_URL,opts).then(function(r){return r.json()}).then(function(data){
+  if(timer)clearTimeout(timer);
+  if(data&&data.ok){
+   storeSet(KEY,"1");
+   err.textContent="";
+   gate.classList.add("done");
+   finish();
+  }else{
+   finish();shake();wrong++;
+   var msg=(data&&data.msg)?String(data.msg):"解锁码不对哦，再检查一下 🥺";
+   if(wrong>=5){lockUntil=Date.now()+30000;wrong=0;err.textContent=msg+"，输错太多次啦，30 秒后再试 🥺"}
+   else err.textContent=msg;
+   input.select();
+  }
+ }).catch(function(){
+  if(timer)clearTimeout(timer);
+  finish();shake();
+  err.textContent="网络不通，联网后再点一次解锁哦 🥺";
+ });
 });
 })();
 </script>
 <script>
 "use strict";
-/* 小衣橱分享版：空衣橱起步，数据只保存在使用者自己设备的 localStorage，不联网 */
+/* 小衣橱分享版：空衣橱起步，衣橱数据只保存在使用者自己设备的 localStorage；解锁码联网核销 */
 var LS_KEY="xiaoyichu_share_v1";
 var CATS=["上衣","下装","裙装","外套","鞋履","包袋","配饰","腿袜","未分类"];
 var CAT_ICON={"上衣":"👚","下装":"👖","裙装":"👗","外套":"🧥","鞋履":"👠","包袋":"👜","配饰":"🎀","腿袜":"🧦","未分类":"🧺"};
@@ -1401,7 +1409,10 @@ function viewMine(){
   +'<button class="mrow" data-act="harp-test"><span class="mi" style="background:#fde7ef">🎵</span>'
   +'<span class="mt">试听竖琴<div class="ms">梦幻竖琴滑奏 · 开屏同款</div></span><span class="chev">'+icon("chev")+'</span></button>'
   +'</div>'
-  +'<div class="note">小提示：长按任意一件衣服，会弹出操作菜单（查看、编辑、加入搭配、删除）。详情页从底部弹出，向下滑就能关掉。</div>';
+  +'<div class="note">小提示：长按任意一件衣服，会弹出操作菜单（查看、编辑、加入搭配、删除）。详情页从底部弹出，向下滑就能关掉。</div>'
+  +'<footer class="copyright"><div class="cr-main">© 2026 DIE0616 小衣橱</div>'
+  +'<div class="cr-sub">本站为付费产品，一人一码，仅供购买者本人使用；禁止转发链接与解锁码、禁止复制/转卖/商用，违者保留追究权利。</div>'
+  +'<div class="cr-mail">联系邮箱：<a href="mailto:dieee0616@gmail.com">dieee0616@gmail.com</a></div></footer>';
 }
 function pasteZoneHTML(){
  return '<div class="pastezone" id="pastezone" tabindex="0" contenteditable="true" aria-label="粘贴图片区">'
